@@ -31,7 +31,7 @@ python -m hackradar --file tests/fixtures/demo_injection.html --no-llm  # local 
 
 `--tz` defaults to `Europe/Bucharest` (CLI, web form, and report header).
 
-Optional env vars: `HACKRADAR_MODEL` (default `auto`, Fireworks Nexus Auto),
+Required for AI extraction: `HACKRADAR_MODEL`, one pinned open-weight Fireworks model ID. Nexus Auto and the other routers (`auto`, `nexus`, `firerouter`) are refused (bLd, Dec 17). Optional:
 `HACKRADAR_MAX_TOKENS` (default `6000`).
 
 Minimal local web UI (127.0.0.1 only, no external JS/CSS):

@@ -49,3 +49,7 @@ Full LLM mode via run-hackradar.sh (Nexus Auto, open-weight models).
 
 Fix round 4 by OpenCode via Nexus Auto (hackradar-fix4): $0.44 estimate. Retries/repairs invalid model JSON, records cost of failed parses, warning at top of report; skips site-wide legal pages; deterministic scan of "timeline (UTC)" dates.
 Finding: Nexus Auto sometimes routes to Kimi K3.1 Pro, which is ~25x more expensive per run and less reliable here (empty deadlines, invalid JSON).
+
+## Pinned model attempt (2026-12-17 09:25 EET)
+bLd: HackRadar must not use Nexus Auto. Tried pinned IDs on the direct Fireworks API: accounts/fireworks/models/deepseek-v4p1-flash-1214-ultrafast and .../kimi-k3p1-pro-ultrafast ("Model not found"), deepseek-v4p1-flash-1214-ultrafast, accounts/fireworks/models/deepseek-v4p1-flash, .../deepseek-v4p1-flash-1214, accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast, .../glm-5p3, .../glm-5p3-fast ("Your Nexus plan includes the Nexus router (firerouter, nexus or auto) and Claude, GPT and Gemini models. Model ... is not included."). Only the routers auto, nexus and firerouter are allowed, so pinning is not possible on this plan.
+Change: DEFAULT_MODEL is now empty; llm.resolve_model() refuses an unset model and the routers auto/nexus/firerouter, with no fallback. AI extraction stays off until a pinned open model is available (e.g. a Fireworks Platform API key). 80 tests pass.

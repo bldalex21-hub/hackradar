@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-17T07:26:30.466946+00:00",
+  "source_urls": [
+    "https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas",
+    "https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules",
+    "https://builder.aws.com/faq"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 504,
+  "usage": [],
+  "result": {
+    "name": "Hackathon (builder.aws.com)",
+    "organizer": null,
+    "deadlines": [],
+    "deliverables": [],
+    "eligibility": [],
+    "judging": [],
+    "prizes": [],
+    "payout": {
+      "method": null,
+      "timing": null,
+      "kyc": null
+    },
+    "disqualifiers": [],
+    "unknowns": []
+  },
+  "hidden_findings": [
+    {
+      "url": "https://builder.aws.com/faq",
+      "kind": "hidden_ai_text",
+      "reason": "aria-hidden=\"true\"; mentions AI-related text (Model)",
+      "snippet": "Yes! AWS Capabilities by Region includes a Model Context Protocol (MCP) server. Please see MCP Getting Started Documents here . Cross-reference your usage against target region capabilities Generate p",
+      "severity": "medium"
+    }
+  ]
+}

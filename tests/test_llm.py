@@ -49,7 +49,7 @@ class LlmTests(unittest.TestCase):
             return response
 
         with mock.patch.dict(
-            os.environ, {"FIREWORKS_API_KEY": "test-key"}, clear=False
+            os.environ, {"FIREWORKS_API_KEY": "test-key", "HACKRADAR_MODEL": "accounts/fireworks/models/test-pinned"}, clear=False
         ), mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
             os.environ.pop("HACKRADAR_MAX_TOKENS", None)
             result = llm.chat_json([{"role": "user", "content": "hi"}])
@@ -78,7 +78,7 @@ class LlmTests(unittest.TestCase):
 
         with mock.patch.dict(
             os.environ,
-            {"FIREWORKS_API_KEY": "test-key", "HACKRADAR_MAX_TOKENS": "1234"},
+            {"FIREWORKS_API_KEY": "test-key", "HACKRADAR_MODEL": "accounts/fireworks/models/test-pinned", "HACKRADAR_MAX_TOKENS": "1234"},
             clear=False,
         ), mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
             llm.chat_json([{"role": "user", "content": "hi"}])
@@ -99,7 +99,7 @@ class LlmRetryTests(unittest.TestCase):
             return responses[len(calls) - 1]
 
         with mock.patch.dict(
-            os.environ, {"FIREWORKS_API_KEY": "test-key"}, clear=False
+            os.environ, {"FIREWORKS_API_KEY": "test-key", "HACKRADAR_MODEL": "accounts/fireworks/models/test-pinned"}, clear=False
         ), mock.patch("urllib.request.urlopen", side_effect=fake_urlopen), mock.patch(
             "hackradar.llm.time.sleep"
         ) as sleep:
@@ -153,7 +153,7 @@ class LlmRetryTests(unittest.TestCase):
             return responses[len(calls) - 1]
 
         with mock.patch.dict(
-            os.environ, {"FIREWORKS_API_KEY": "test-key"}, clear=False
+            os.environ, {"FIREWORKS_API_KEY": "test-key", "HACKRADAR_MODEL": "accounts/fireworks/models/test-pinned"}, clear=False
         ), mock.patch("urllib.request.urlopen", side_effect=fake_urlopen), mock.patch(
             "hackradar.llm.time.sleep"
         ):
@@ -175,7 +175,7 @@ class LlmRetryTests(unittest.TestCase):
             return responses[len(calls) - 1]
 
         with mock.patch.dict(
-            os.environ, {"FIREWORKS_API_KEY": "test-key"}, clear=False
+            os.environ, {"FIREWORKS_API_KEY": "test-key", "HACKRADAR_MODEL": "accounts/fireworks/models/test-pinned"}, clear=False
         ), mock.patch("urllib.request.urlopen", side_effect=fake_urlopen), mock.patch(
             "hackradar.llm.time.sleep"
         ):
@@ -187,3 +187,25 @@ class LlmRetryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PinnedModelTests(unittest.TestCase):
+    def test_no_default_auto(self):
+        from hackradar import llm
+        self.assertNotIn(llm.DEFAULT_MODEL.lower(), llm.ROUTER_MODELS)
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("HACKRADAR_MODEL", None)
+            with self.assertRaises(RuntimeError):
+                llm.resolve_model()
+
+    def test_routers_refused(self):
+        from hackradar import llm
+        for m in ("auto", "nexus", "firerouter", "firerouter/auto", "AUTO"):
+            with mock.patch.dict(os.environ, {"HACKRADAR_MODEL": m}):
+                with self.assertRaises(RuntimeError):
+                    llm.resolve_model()
+
+    def test_pinned_model_accepted(self):
+        from hackradar import llm
+        with mock.patch.dict(os.environ, {"HACKRADAR_MODEL": "accounts/fireworks/models/deepseek-v4p1-flash"}):
+            self.assertEqual(llm.resolve_model(), "accounts/fireworks/models/deepseek-v4p1-flash")

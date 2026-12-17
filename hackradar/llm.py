@@ -11,7 +11,25 @@ import urllib.error
 import urllib.request
 
 API_URL = "https://api.fireworks.ai/inference/v1/chat/completions"
-DEFAULT_MODEL = "auto"  # Fireworks Nexus Auto
+# bLd, Dec 17: HackRadar must never use Nexus Auto. Pin one open-weight model.
+# Empty = no pinned model available on this plan; AI extraction refuses to run.
+DEFAULT_MODEL = ""
+ROUTER_MODELS = {"auto", "nexus", "firerouter", "firerouter/auto"}
+
+
+def resolve_model():
+    """Return the pinned model ID, or raise if none is set or it is a router."""
+    model = (os.environ.get("HACKRADAR_MODEL") or DEFAULT_MODEL).strip()
+    if not model:
+        raise RuntimeError(
+            "No pinned model: set HACKRADAR_MODEL to one open-weight Fireworks model "
+            "(Nexus Auto is not allowed for HackRadar). Use --no-llm for fetch + hidden scan only."
+        )
+    if model.lower() in ROUTER_MODELS or model.lower().endswith("/auto"):
+        raise RuntimeError(
+            f"Model {model!r} is a router (Nexus Auto); HackRadar must use one pinned open-weight model."
+        )
+    return model
 DEFAULT_MAX_TOKENS = 6000
 TIMEOUT_SECONDS = 180
 RETRIES = 2
@@ -170,7 +188,7 @@ def chat_json(messages):
     except ValueError:
         max_tokens = DEFAULT_MAX_TOKENS
     payload = {
-        "model": os.environ.get("HACKRADAR_MODEL", DEFAULT_MODEL),
+        "model": resolve_model(),
         "temperature": 0,
         "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},

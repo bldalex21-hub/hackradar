@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-17T07:26:30.383713+00:00",
+  "source_urls": [
+    "https://decentralizeai.tech/",
+    "https://decentralizeai.tech/prizes",
+    "https://decentralizeai.tech/faq"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 66,
+  "usage": [],
+  "result": {
+    "name": "Hackathon (decentralizeai.tech)",
+    "organizer": null,
+    "deadlines": [],
+    "deliverables": [],
+    "eligibility": [],
+    "judging": [],
+    "prizes": [],
+    "payout": {
+      "method": null,
+      "timing": null,
+      "kyc": null
+    },
+    "disqualifiers": [],
+    "unknowns": []
+  },
+  "hidden_findings": []
+}

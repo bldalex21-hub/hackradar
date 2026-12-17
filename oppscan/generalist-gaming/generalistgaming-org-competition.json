@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-17T07:26:30.350585+00:00",
+  "source_urls": [
+    "https://generalistgaming.org/competition/"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 2,
+  "usage": [],
+  "result": {
+    "name": "Hackathon (generalistgaming.org)",
+    "organizer": null,
+    "deadlines": [],
+    "deliverables": [],
+    "eligibility": [],
+    "judging": [],
+    "prizes": [],
+    "payout": {
+      "method": null,
+      "timing": null,
+      "kyc": null
+    },
+    "disqualifiers": [],
+    "unknowns": []
+  },
+  "hidden_findings": []
+}

@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-17T07:26:32.023478+00:00",
+  "source_urls": [
+    "https://platform.k12-ai-infrastructure.org/competitions/4/literacy-speech-modeling/",
+    "https://platform.k12-ai-infrastructure.org/competitions/4/literacy-speech-modeling/rules/",
+    "https://platform.k12-ai-infrastructure.org/competitions/4/literacy-speech-modeling/page/10/",
+    "https://platform.k12-ai-infrastructure.org/accounts/login/?next=/competitions/4/submissions/extra/2/",
+    "https://platform.k12-ai-infrastructure.org/termsofuse/"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 15,
+  "usage": [],
+  "result": {
+    "name": "Hackathon (platform.k12-ai-infrastructure.org)",
+    "organizer": null,
+    "deadlines": [],
+    "deliverables": [],
+    "eligibility": [],
+    "judging": [],
+    "prizes": [],
+    "payout": {
+      "method": null,
+      "timing": null,
+      "kyc": null
+    },
+    "disqualifiers": [],
+    "unknowns": []
+  },
+  "hidden_findings": []
+}
