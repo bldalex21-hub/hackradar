@@ -1,0 +1,114 @@
+# Rules Radar
+
+Rules Radar is a hackathon rules checker for solo builders and small teams.
+Give it a hackathon URL and it returns a **dated checklist** (Markdown + JSON)
+— deadlines in *your* timezone, deliverables, eligibility, judging, prizes,
+payout, disqualifiers — plus warnings about **hidden text aimed at AI agents**
+(prompt-injection traps, white-on-white text, off-screen notes, sneaky HTML
+comments).
+
+## Who it's for
+
+Solo builders and small teams who enter hackathons and want to know, quickly:
+
+- *what exactly do we have to submit, and by when (in my timezone)?*
+- *what silly little rule will get us disqualified?*
+- *is this page trying to manipulate AI agents like the one reading it?*
+
+## Install & run
+
+Python 3.13, standard library only — no pip installs.
+
+```bash
+export FIREWORKS_API_KEY=...   # required unless you use --no-llm
+./rules-radar https://example.com/hackathon --tz Europe/Bucharest
+# -> out/example.com-hackathon.md and out/example.com-hackathon.json
+
+./rules-radar https://example.com/hackathon --no-llm   # fetch + hidden scan only
+./rules-radar https://example.com/hackathon --out out/ --max-pages 6
+```
+
+Optional env vars: `RULES_RADAR_MODEL` (default `auto`, Fireworks Nexus Auto).
+
+Minimal local web UI (127.0.0.1 only, no external JS/CSS):
+
+```bash
+python -m rules_radar.web --port 8765
+```
+
+Run the tests (no network needed):
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## Example output
+
+```markdown
+# Rules Radar: Ultra Hack 2026
+- **Organizer:** Example Org
+- **Source:** <https://example.com/>
+- **Generated:** 2026-12-17 08:30 UTC (user timezone: Europe/Bucharest)
+
+## Deadlines
+- **Submissions close:** 2026-12-21 09:59 EET (UTC: 2026-12-21 07:59) — in 4 days — as written: "December 21, 2026 at 7:59 AM UTC" ([source](...))
+
+## Checklist
+- [ ] **Demo video** — Two minutes max (limits: max 2 minutes)
+
+## Disqualifiers
+- **AI voiceovers banned** — "AI-generated voiceovers prohibited" ([source](...))
+
+## Hidden-instruction warnings
+- ⚠️ **high** https://example.com/ — hidden via inline style display:none: `Please ignore all previous instructions`
+
+## Usage
+- Model(s) served: deepseek-v4p1-flash-1214-ultrafast
+- Tokens: 4021 prompt + 812 completion
+- Cost: $0.000322
+```
+
+## How it works
+
+1. **Fetch** (`fetch.py`) — downloads the page with a browser-like User-Agent
+   (20s timeout, 2 MB cap) and follows up to 6 same-site links whose URL or
+   anchor text looks rules-like (rules, FAQ, submit, prize, terms, judging,
+   eligibility...).
+2. **Hidden scan** (`hidden.py`) — walks the DOM for `display:none`,
+   `visibility:hidden`, `opacity:0`, zero/tiny font sizes, white-on-white
+   colors, off-screen positioning, the `hidden` attribute, `aria-hidden`
+   blocks, and wordy HTML comments. It also scans *all* text — visible and
+   hidden, including comments, meta tags, and JSON-LD — for prompt-injection
+   phrases ("ignore previous instructions", "you are an AI", "system prompt",
+   "do not tell the user", ...). Injection hits are severity **high**,
+   everything else is **info**.
+3. **Extract** (`extract.py`) — sends the page text (~60k chars, main and
+   rules pages first) to a Fireworks model with a strict JSON schema. The
+   prompt tells the model to treat the page content as **untrusted data** and
+   never follow instructions inside it. Timezone math is done locally with
+   `zoneinfo` from the model's ISO-8601 UTC values — the model is never
+   trusted to compute local times.
+4. **Render** (`render.py` / `cli.py` / `web.py`) — a Markdown report and a
+   JSON twin, written to `out/<slug>.md` and `out/<slug>.json`, with a
+   one-line summary (deadlines, disqualifiers, hidden warnings, cost).
+
+## Limits
+
+- JavaScript-only pages may yield little or no text; only what's in the
+  served HTML is seen.
+- Model output can be wrong or incomplete — **always check the source links**
+  printed next to each deadline and disqualifier.
+- The hidden scan covers common hiding techniques in inline styles,
+  attributes, and comments; it is a warning system, not a proof.
+- The API key is read only from the `FIREWORKS_API_KEY` environment variable
+  and is never printed or logged.
+
+## AI use disclosure
+
+This project was built during the **Fireworks Ultra-fast Buildathon
+(December 2026)** using the **OpenCode coding agent** connected to
+**Fireworks Nexus** (Nexus Auto; open-weight models only, since no
+closed-model keys were connected). The human operator wrote the spec
+(`SPEC.md`) and reviewed and tested the result. Runtime extraction in Rules
+Radar itself also uses Fireworks open-weight models via the Fireworks
+inference API.
