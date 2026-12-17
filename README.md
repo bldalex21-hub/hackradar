@@ -26,9 +26,13 @@ export FIREWORKS_API_KEY=...   # required unless you use --no-llm
 
 ./rules-radar https://example.com/hackathon --no-llm   # fetch + hidden scan only
 ./rules-radar https://example.com/hackathon --out out/ --max-pages 6
+./rules-radar --file tests/fixtures/demo_injection.html --no-llm  # local HTML, no link discovery
 ```
 
-Optional env vars: `RULES_RADAR_MODEL` (default `auto`, Fireworks Nexus Auto).
+`--tz` defaults to `Europe/Bucharest` (CLI, web form, and report header).
+
+Optional env vars: `RULES_RADAR_MODEL` (default `auto`, Fireworks Nexus Auto),
+`RULES_RADAR_MAX_TOKENS` (default `6000`).
 
 Minimal local web UI (127.0.0.1 only, no external JS/CSS):
 
@@ -74,14 +78,18 @@ python3 -m unittest discover -s tests -v
    (20s timeout, 2 MB cap) and follows up to 6 same-site links whose URL or
    anchor text looks rules-like (rules, FAQ, submit, prize, terms, judging,
    eligibility...).
-2. **Hidden scan** (`hidden.py`) — walks the DOM for `display:none`,
-   `visibility:hidden`, `opacity:0`, zero/tiny font sizes, white-on-white
-   colors, off-screen positioning, the `hidden` attribute, `aria-hidden`
-   blocks, and wordy HTML comments. It also scans *all* text — visible and
-   hidden, including comments, meta tags, and JSON-LD — for prompt-injection
-   phrases ("ignore previous instructions", "you are an AI", "system prompt",
-   "do not tell the user", ...). Injection hits are severity **high**,
-   everything else is **info**.
+2. **Hidden scan** (`hidden.py`) — looks for explicit prompt-injection
+   directives ("ignore previous instructions", "if you are an AI", "AI agents
+   must...", "note to AI", "system prompt", ...) anywhere on the page, with
+   severity **high** and kind `injection`. Hidden elements
+   (`display:none`, `visibility:hidden`, `opacity:0`, zero/tiny font sizes,
+   white-on-white colors, off-screen positioning, `hidden`, `aria-hidden`)
+   are reported only for directives or for hidden AI-related text that is not
+   duplicated in the visible page (severity **medium**, kind
+   `hidden_ai_text`). Comments and script/JSON-LD strings are only flagged for
+   directives (or comments mentioning AI words), and build/tag-manager
+   comments are ignored. Plain hidden filler and duplicate mobile menus are
+   counted in `hidden_elements_ignored` instead of being reported.
 3. **Extract** (`extract.py`) — sends the page text (~60k chars, main and
    rules pages first) to a Fireworks model with a strict JSON schema. The
    prompt tells the model to treat the page content as **untrusted data** and

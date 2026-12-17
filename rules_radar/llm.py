@@ -12,6 +12,7 @@ import urllib.request
 
 API_URL = "https://api.fireworks.ai/inference/v1/chat/completions"
 DEFAULT_MODEL = "auto"  # Fireworks Nexus Auto
+DEFAULT_MAX_TOKENS = 6000
 TIMEOUT_SECONDS = 180
 RETRIES = 2
 
@@ -43,9 +44,17 @@ def chat_json(messages):
         raise RuntimeError(
             "FIREWORKS_API_KEY is not set (use --no-llm to skip AI extraction)"
         )
+    raw_max_tokens = os.environ.get(
+        "RULES_RADAR_MAX_TOKENS", str(DEFAULT_MAX_TOKENS)
+    )
+    try:
+        max_tokens = max(1, int(raw_max_tokens))
+    except ValueError:
+        max_tokens = DEFAULT_MAX_TOKENS
     payload = {
         "model": os.environ.get("RULES_RADAR_MODEL", DEFAULT_MODEL),
         "temperature": 0,
+        "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},
         "messages": messages,
     }

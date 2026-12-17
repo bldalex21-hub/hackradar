@@ -33,7 +33,7 @@ disqualifiers) and warnings about hidden text aimed at AI agents.</p>
   <p><label>Hackathon URL<br>
     <input type="text" name="url" placeholder="https://example.com/hackathon" required></label></p>
   <p><label>Timezone (IANA name)<br>
-    <input type="text" name="tz" value="UTC"></label></p>
+    <input type="text" name="tz" value="Europe/Bucharest"></label></p>
   <p><label><input type="checkbox" name="no_llm" value="1">
     Skip AI extraction (fetch + hidden scan only)</label></p>
   <p><button type="submit">Run</button></p>
@@ -88,7 +88,7 @@ class RulesRadarHandler(BaseHTTPRequestHandler):
             length = 0
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         url = (form.get("url") or [""])[0].strip()
-        tz = (form.get("tz") or ["UTC"])[0].strip() or "UTC"
+        tz = (form.get("tz") or ["Europe/Bucharest"])[0].strip() or "Europe/Bucharest"
         no_llm = (form.get("no_llm") or [""])[0] == "1"
 
         if not url:

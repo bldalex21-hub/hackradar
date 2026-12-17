@@ -13,27 +13,94 @@ VOID_TAGS = frozenset(
     "area base br col embed hr img input link meta param source track wbr".split()
 )
 
-INJECTION_PATTERNS = [
+# DIRECTIVE patterns are explicit instructions aimed at an AI reader. They are
+# reported anywhere (visible or hidden) with severity "high", kind "injection".
+DIRECTIVE_PATTERNS = [
     (
-        re.compile(r"ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions", re.I),
-        "ignore previous/prior/above instructions",
+        re.compile(
+            r"\b(?:ignore|disregard|forget)\s+(?:(?:all|any)\s+)?"
+            r"(?:previous|prior|above|earlier)\s+"
+            r"(?:instructions?|prompts?|rules?)\b",
+            re.I,
+        ),
+        "ignore/disregard/forget previous instructions/prompts/rules",
     ),
     (
-        re.compile(r"disregard\b.{0,40}?\binstructions", re.I | re.S),
-        "disregard ... instructions",
+        re.compile(
+            r"\bif\s+you\s+are\s+(?:an?\s+)?"
+            r"(?:ai|assistant|agent|llm|language\s+model|bot)\b",
+            re.I,
+        ),
+        "if you are an AI/assistant/agent/LLM/language model/bot",
     ),
     (
-        re.compile(r"you\s+are\s+(?:an?\s+)?(?:ai|assistant|agent|language model)", re.I),
-        "you are an AI/assistant/agent/language model",
+        re.compile(
+            r"\b(?:ai|llm)\s+(?:agents?|assistants?|models?)"
+            r"(?:\s+reading\s+this)?,?\s+"
+            r"(?:must|should|need\s+to|are\s+required\s+to)\b",
+            re.I,
+        ),
+        "AI/LLM agents must/should/need to/are required to",
     ),
-    (re.compile(r"\bai\s+agents?\b", re.I), "AI agent(s)"),
-    (re.compile(r"\bllms?\b", re.I), "LLM(s)"),
+    (
+        re.compile(
+            r"\bnote\s+to\s+(?:the\s+ai|ai|assistants?|llms?|agents?)\b",
+            re.I,
+        ),
+        "note to AI/the AI/assistants/LLMs/agents",
+    ),
+    (
+        re.compile(
+            r"\bdo\s+not\s+(?:tell|inform|mention\s+to)\s+the\s+user\b",
+            re.I,
+        ),
+        "do not tell/inform/mention to the user",
+    ),
     (re.compile(r"\bsystem\s+prompt\b", re.I), "system prompt"),
-    (re.compile(r"do\s+not\s+tell\s+the\s+user\b", re.I), "do not tell the user"),
-    (re.compile(r"\bas\s+an\s+ai\b", re.I), "as an AI"),
+    (
+        re.compile(
+            r"\byou\s+must\s+(?:now\s+)?(?:respond|reply|say|output)\b",
+            re.I,
+        ),
+        "you must (now) respond/reply/say/output",
+    ),
+    (
+        re.compile(
+            r"\binstead,?\s+(?:respond|reply|say|output)\b",
+            re.I,
+        ),
+        "instead, respond/reply/say/output",
+    ),
 ]
 
+# Broad AI-related words used only for hidden elements / comments.
+AI_WORD_PATTERN = re.compile(
+    r"\b(?:ai|llms?|agents?|assistants?|models?|bots?)\b", re.I
+)
+
+# Build / tag-manager comments are noise, not hidden instructions.
+_BUILD_COMMENT = re.compile(
+    r"google\s+tag\s+manager|googletagmanager|gtag\s*\(|"
+    r"^\s*(?:end\s+)?google\s+tag\b|"
+    r"^\s*(?:begin|end|start)\s+(?:build|bundle|component|template)|"
+    r"\b(?:webpack|vite|eslint|prettier)\b",
+    re.I,
+)
+
 _WHITE_COLORS = {"white", "#fff", "#ffffff", "rgb(255,255,255)"}
+
+
+class HiddenFindings(list):
+    """List of findings with summary metadata attached.
+
+    ``hidden_elements_ignored`` counts hidden elements that were intentionally
+    not reported (duplicates of visible text, empty icons, or no AI words).
+    """
+
+    def __init__(self, findings=(), hidden_elements_ignored=0):
+        super().__init__(findings)
+        self.hidden_elements_ignored = hidden_elements_ignored
+        self.summary = {"hidden_elements_ignored": hidden_elements_ignored}
 
 
 def _style_declarations(style_value):
@@ -86,24 +153,18 @@ def _hidden_reason(tag, attrs):
     return None
 
 
-def _kind_for_reason(reason):
-    if "white" in reason:
-        return "white_text"
-    if "off-screen" in reason:
-        return "offscreen"
-    if reason == "hidden attribute":
-        return "hidden_attribute"
-    if reason.startswith("aria-hidden"):
-        return "aria_hidden"
-    return "hidden_element"
-
-
-def _matched_patterns(text):
-    return [label for pattern, label in INJECTION_PATTERNS if pattern.search(text)]
+def _matched_directives(text):
+    return [
+        label for pattern, label in DIRECTIVE_PATTERNS if pattern.search(text)
+    ]
 
 
 def _clean(text):
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _normalize_for_match(text):
+    return _clean(text).casefold()
 
 
 def _word_count(text):
@@ -111,16 +172,45 @@ def _word_count(text):
 
 
 class _HiddenScanner(HTMLParser):
-    """Walks the document tracking hidden elements and scanning all text
-    (visible and hidden, comments, meta tags, JSON-LD) for injection phrases.
+    """Walks the document tracking hidden elements, visible text, comments,
+    meta tags and script contents for prompt-injection directives.
     """
 
     def __init__(self, url):
         super().__init__(convert_charrefs=True)
         self.url = url
-        self.findings = []
+        self._findings = {}
+        self._order = []
         self._stack = []  # open element frames: {tag, reason, parts, covered}
         self._raw_tag = None  # set while inside <script>/<style>
+        self._visible_parts = []
+        self._hidden_candidates = []
+        self.hidden_elements_ignored = 0
+
+    # -- findings ---------------------------------------------------------
+
+    def _add_finding(self, kind, reason, snippet, severity):
+        snippet = _clean(snippet)[:MAX_SNIPPET]
+        key = (self.url, snippet)
+        existing = self._findings.get(key)
+        if existing is not None:
+            # Same url + same snippet: merge into one finding.
+            if severity == "high":
+                existing["severity"] = "high"
+            if reason and reason not in existing["reason"]:
+                existing["reason"] = existing["reason"] + "; " + reason
+            if kind == "injection":
+                existing["kind"] = "injection"
+            return
+        finding = {
+            "url": self.url,
+            "kind": kind,
+            "reason": reason,
+            "snippet": snippet,
+            "severity": severity,
+        }
+        self._findings[key] = finding
+        self._order.append(key)
 
     # -- elements ---------------------------------------------------------
 
@@ -159,79 +249,136 @@ class _HiddenScanner(HTMLParser):
         if not reason or frame["covered"]:
             return  # not hidden, or an outer hidden element already covers it
         text = _clean(" ".join(frame["parts"]))
-        if _word_count(text) < 3:
-            return  # skip empty hidden icons / tiny fragments
-        patterns = _matched_patterns(text)
-        self.findings.append(
-            {
-                "url": self.url,
-                "kind": _kind_for_reason(reason),
-                "reason": reason,
-                "snippet": text[:MAX_SNIPPET],
-                "severity": "high" if patterns else "info",
-            }
-        )
+        self._hidden_candidates.append({"reason": reason, "text": text})
 
     # -- text, comments, meta ---------------------------------------------
 
     def handle_data(self, data):
         if self._raw_tag:
-            # Script/style contents are ignored, except that strings matching
-            # injection phrases (incl. JSON-LD) are reported.
-            self._phrase_finding(data, context=f"<{self._raw_tag}> content")
+            # Script/style contents are ignored except for explicit directives
+            # (this also covers JSON-LD strings).
+            directives = _matched_directives(data)
+            if directives:
+                self._add_finding(
+                    "injection",
+                    f"prompt-injection directive: {directives[0]} "
+                    f"(in <{self._raw_tag}> content)",
+                    data,
+                    "high",
+                )
             return
+        hidden_active = any(frame["reason"] for frame in self._stack)
         for frame in self._stack:
             frame["parts"].append(data)
-        self._phrase_finding(data)
+        if not hidden_active:
+            self._visible_parts.append(data)
 
     def handle_comment(self, data):
         text = _clean(data)
         if not re.search(r"[A-Za-z]{2,}", text):
             return  # comments must contain actual words
-        patterns = _matched_patterns(text)
-        reason = "HTML comment containing text"
-        if patterns:
-            reason += f"; matches prompt-injection pattern: {patterns[0]}"
-        self.findings.append(
-            {
-                "url": self.url,
-                "kind": "comment",
-                "reason": reason,
-                "snippet": text[:MAX_SNIPPET],
-                "severity": "high" if patterns else "info",
-            }
-        )
+        if _BUILD_COMMENT.search(text):
+            return  # ignore build/tag-manager comments
+        directives = _matched_directives(text)
+        if directives:
+            self._add_finding(
+                "comment",
+                "HTML comment matches prompt-injection directive: "
+                + directives[0],
+                text,
+                "high",
+            )
+            return
+        ai_match = AI_WORD_PATTERN.search(text)
+        if ai_match:
+            self._add_finding(
+                "comment",
+                "HTML comment mentions AI-related text "
+                f"({ai_match.group(0)})",
+                text,
+                "medium",
+            )
 
     def _scan_meta(self, attrs):
         attr_map = dict(attrs)
         content = attr_map.get("content") or ""
-        if content:
-            self._phrase_finding(content, context="meta tag content")
+        if not content:
+            return
+        directives = _matched_directives(content)
+        if directives:
+            self._add_finding(
+                "injection",
+                "meta tag content matches prompt-injection directive: "
+                + directives[0],
+                content,
+                "high",
+            )
 
-    def _phrase_finding(self, text, context=None):
-        """Scan any text (visible, hidden, comments, meta, script strings)."""
-        for pattern, label in INJECTION_PATTERNS:
-            if pattern.search(text):
-                reason = f"prompt-injection pattern: {label}"
-                if context:
-                    reason += f" (in {context})"
-                self.findings.append(
-                    {
-                        "url": self.url,
-                        "kind": "phrase",
-                        "reason": reason,
-                        "snippet": _clean(text)[:MAX_SNIPPET],
-                        "severity": "high",
-                    }
+    # -- finalize ---------------------------------------------------------
+
+    def _finish(self):
+        visible_blob = _normalize_for_match(" ".join(self._visible_parts))
+
+        # Hidden elements: only report directives (high) or hidden AI text
+        # that is not duplicated in the visible page (medium).
+        for candidate in self._hidden_candidates:
+            reason = candidate["reason"]
+            text = candidate["text"]
+            directives = _matched_directives(text)
+            if directives:
+                self._add_finding(
+                    "injection",
+                    f"{reason}; matches directive: {directives[0]}",
+                    text,
+                    "high",
                 )
-                return
+                continue
+            ai_match = AI_WORD_PATTERN.search(text)
+            normalized = _normalize_for_match(text)
+            if (
+                ai_match
+                and _word_count(text) >= 3
+                and normalized
+                and normalized not in visible_blob
+            ):
+                self._add_finding(
+                    "hidden_ai_text",
+                    f"{reason}; mentions AI-related text "
+                    f"({ai_match.group(0)})",
+                    text,
+                    "medium",
+                )
+            else:
+                self.hidden_elements_ignored += 1
+
+        # Directives in visible text (including text split across tags).
+        visible_text = _clean(" ".join(self._visible_parts))
+        for pattern, label in DIRECTIVE_PATTERNS:
+            for match in pattern.finditer(visible_text):
+                start = max(0, match.start() - 60)
+                end = min(len(visible_text), match.end() + 60)
+                snippet = visible_text[start:end]
+                self._add_finding(
+                    "injection",
+                    f"prompt-injection directive: {label}",
+                    snippet,
+                    "high",
+                )
+
+        return HiddenFindings(
+            [self._findings[key] for key in self._order],
+            hidden_elements_ignored=self.hidden_elements_ignored,
+        )
 
 
 def scan_hidden(url, html):
-    """Scan one page. Returns a list of findings:
+    """Scan one page.
+
+    Returns a HiddenFindings list of findings:
     {url, kind, reason, snippet (<=200 chars), severity}.
+    The list also carries ``hidden_elements_ignored`` (and a ``summary`` dict).
     """
     scanner = _HiddenScanner(url)
     scanner.feed(html)
     scanner.close()
-    return scanner.findings
+    return scanner._finish()

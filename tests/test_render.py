@@ -91,6 +91,20 @@ class MarkdownTests(unittest.TestCase):
         self.assertIn("<https://example.com/>", self.md)
         self.assertIn("<https://example.com/rules>", self.md)
         self.assertIn("Europe/Bucharest", self.md)
+        self.assertIn("2026-12-17 10:30 EET", self.md)
+
+    def test_sources_deduplicated_normalized(self):
+        meta = copy.deepcopy(META)
+        meta["source_urls"] = [
+            "https://example.com/rules",
+            "https://example.com/rules/",
+            "https://example.com/rules#faq",
+            "https://example.com/",
+            "https://example.com",
+        ]
+        md = to_markdown(copy.deepcopy(RESULT), [], meta)
+        self.assertEqual(md.count("<https://example.com/rules>"), 1)
+        self.assertEqual(md.count("**Source:**"), 2)
 
     def test_sections_present(self):
         for section in (
@@ -128,9 +142,42 @@ class MarkdownTests(unittest.TestCase):
         self.assertIn("**high**", self.md)
 
     def test_no_findings_says_none_found(self):
-        md = to_markdown(copy.deepcopy(RESULT), [], copy.deepcopy(META))
-        self.assertIn("none found", md)
+        meta = copy.deepcopy(META)
+        meta["hidden_elements_ignored"] = 3
+        md = to_markdown(copy.deepcopy(RESULT), [], meta)
+        self.assertIn("No hidden instructions found", md)
+        self.assertIn("(3 hidden elements checked and ignored)", md)
         self.assertNotIn("⚠️", md)
+
+    def test_hidden_findings_sorted_high_then_medium(self):
+        findings = [
+            {
+                "url": "https://example.com/",
+                "kind": "hidden_ai_text",
+                "reason": "medium thing",
+                "snippet": "medium snippet",
+                "severity": "medium",
+            },
+            {
+                "url": "https://example.com/",
+                "kind": "injection",
+                "reason": "high thing",
+                "snippet": "high snippet",
+                "severity": "high",
+            },
+        ]
+        md = to_markdown(copy.deepcopy(RESULT), findings, copy.deepcopy(META))
+        self.assertLess(md.index("high snippet"), md.index("medium snippet"))
+
+    def test_default_timezone_in_header(self):
+        meta = {
+            "source_urls": [],
+            "generated_at": datetime(2026, 12, 17, 8, 30, tzinfo=timezone.utc),
+            "usage": [],
+        }
+        md = to_markdown({}, [], meta)
+        self.assertIn("Europe/Bucharest", md)
+        self.assertIn("2026-12-17 10:30 EET", md)
 
     def test_usage_rendered(self):
         self.assertIn("deepseek-v4p1-flash-1214-ultrafast", self.md)

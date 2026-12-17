@@ -55,6 +55,9 @@ Extract the hackathon's rules into a JSON object with exactly these keys:
 
 Use null for unknown single values and [] for empty lists. Do not invent
 facts: when something does not appear on the pages, use null or [].
+
+Keep every value concise: no long paraphrases, and quote at most one sentence
+per item.
 """
 
 

@@ -3,7 +3,7 @@
 import re
 import urllib.request
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -17,6 +17,24 @@ LINK_KEYWORDS = re.compile(
     r"rules|faq|submit|submission|what-to-submit|prize|award|terms|judging|eligib|official",
     re.IGNORECASE,
 )
+
+
+def normalize_url(url):
+    """Canonical key for de-duplication: no fragment, no trailing slash.
+
+    The scheme and host are lower-cased; query strings are preserved. The
+    root path is normalized to an empty path so ``https://x/`` and
+    ``https://x`` compare equal.
+    """
+    parts = urlsplit(url)
+    path = parts.path or ""
+    if path == "/":
+        path = ""
+    else:
+        path = path.rstrip("/")
+    return urlunsplit(
+        (parts.scheme.lower(), parts.netloc.lower(), path, parts.query, "")
+    )
 
 
 def fetch_page(url):
@@ -76,7 +94,8 @@ def discover_links(base_url, html):
     """Return up to 6 same-site links (in document order, deduped).
 
     A link qualifies when its URL path or its anchor text matches the
-    rules/faq/submit/prize/... keyword list. Fragments are stripped.
+    rules/faq/submit/prize/... keyword list. Fragments and trailing slashes
+    are normalized away.
     """
     parser = _LinkParser()
     parser.feed(html)
@@ -93,7 +112,7 @@ def discover_links(base_url, html):
             continue
         if (parts.hostname or "").lower() != base_host:
             continue  # same-site only
-        normalized = parts._replace(fragment="").geturl()
+        normalized = normalize_url(absolute)
         if normalized in seen:
             continue
         if LINK_KEYWORDS.search(parts.path + " " + text):

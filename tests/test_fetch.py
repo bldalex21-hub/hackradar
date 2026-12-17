@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from rules_radar.fetch import discover_links, html_to_text
+from rules_radar.fetch import discover_links, html_to_text, normalize_url
 
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 
@@ -49,6 +49,24 @@ class DiscoverLinksTests(unittest.TestCase):
     def test_non_http_links_ignored(self):
         html = '<a href="mailto:x@example.com">submit by mail</a><a href="javascript:void(0)">rules</a>'
         self.assertEqual(discover_links("https://example.com/", html), [])
+
+    def test_normalize_url_and_dedupe_links(self):
+        self.assertEqual(
+            normalize_url("https://example.com/rules/#faq"),
+            normalize_url("https://example.com/rules"),
+        )
+        self.assertEqual(
+            normalize_url("https://example.com/"),
+            normalize_url("https://example.com"),
+        )
+        html = (
+            '<a href="/rules/">Rules</a>'
+            '<a href="/rules#top">Rules again</a>'
+        )
+        self.assertEqual(
+            discover_links("https://example.com/", html),
+            ["https://example.com/rules"],
+        )
 
 
 class HtmlToTextTests(unittest.TestCase):

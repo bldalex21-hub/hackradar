@@ -2,6 +2,11 @@
 
 import json
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+from .fetch import normalize_url
+
+DEFAULT_TZ = "Europe/Bucharest"
 
 
 def _parse_iso(value):
@@ -49,15 +54,45 @@ def _deadline_line(deadline, now):
     return " ".join(parts)
 
 
+def _unique_urls(urls):
+    seen = set()
+    out = []
+    for url in urls or []:
+        if not isinstance(url, str):
+            continue
+        key = normalize_url(url)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(url)
+    return out
+
+
+def _format_generated(generated, tz):
+    if not isinstance(generated, datetime):
+        return str(generated)
+    if generated.tzinfo is None:
+        generated = generated.replace(tzinfo=timezone.utc)
+    try:
+        zone = ZoneInfo(tz) if tz else None
+    except Exception:
+        zone = None
+    if zone is None:
+        return generated.strftime("%Y-%m-%d %H:%M UTC")
+    return generated.astimezone(zone).strftime("%Y-%m-%d %H:%M %Z")
+
+
 def to_markdown(result, hidden_findings, meta):
     """Render the report as Markdown.
 
     meta: {source_urls, generated_at (datetime or str), tz, usage, warning,
-    now (optional datetime used for relative deadline ages, default: now)}
+    hidden_elements_ignored, now (optional datetime used for relative
+    deadline ages, default: now)}
     """
     result = result or {}
     hidden_findings = hidden_findings or []
     meta = meta or {}
+    tz = meta.get("tz") or DEFAULT_TZ
     now = meta.get("now") or datetime.now(timezone.utc)
     if isinstance(now, str):
         now = _parse_iso(now) or datetime.now(timezone.utc)
@@ -67,17 +102,12 @@ def to_markdown(result, hidden_findings, meta):
     lines.append("")
     if result.get("organizer"):
         lines.append(f"- **Organizer:** {result['organizer']}")
-    for url in meta.get("source_urls") or []:
+    for url in _unique_urls(meta.get("source_urls")):
         lines.append(f"- **Source:** <{url}>")
     generated = meta.get("generated_at")
     if generated:
-        gen = (
-            generated.strftime("%Y-%m-%d %H:%M UTC")
-            if isinstance(generated, datetime)
-            else str(generated)
-        )
-        suffix = f" (user timezone: {meta['tz']})" if meta.get("tz") else ""
-        lines.append(f"- **Generated:** {gen}{suffix}")
+        gen = _format_generated(generated, tz)
+        lines.append(f"- **Generated:** {gen} (user timezone: {tz})")
     if meta.get("warning"):
         lines.append(f"> ⚠️ {meta['warning']}")
 
@@ -174,8 +204,17 @@ def to_markdown(result, hidden_findings, meta):
     lines.append("")
     lines.append("## Hidden-instruction warnings")
     if not hidden_findings:
-        lines.append("none found")
-    for finding in hidden_findings:
+        ignored = meta.get("hidden_elements_ignored", 0)
+        lines.append(
+            f"No hidden instructions found "
+            f"({ignored} hidden elements checked and ignored)"
+        )
+    severity_rank = {"high": 0, "medium": 1, "info": 2}
+    ordered = sorted(
+        hidden_findings,
+        key=lambda f: severity_rank.get((f.get("severity") or "info").lower(), 3),
+    )
+    for finding in ordered:
         snippet = (finding.get("snippet") or "").replace("`", "'")
         lines.append(
             f"- ⚠️ **{finding.get('severity') or 'info'}** "
@@ -215,8 +254,9 @@ def to_json(result, hidden_findings, meta):
         "generated_at": (
             generated.isoformat() if isinstance(generated, datetime) else generated
         ),
-        "source_urls": meta.get("source_urls") or [],
-        "tz": meta.get("tz"),
+        "source_urls": _unique_urls(meta.get("source_urls")),
+        "tz": meta.get("tz") or DEFAULT_TZ,
+        "hidden_elements_ignored": meta.get("hidden_elements_ignored", 0),
         "usage": meta.get("usage") or [],
         "result": result or {},
         "hidden_findings": hidden_findings or [],
