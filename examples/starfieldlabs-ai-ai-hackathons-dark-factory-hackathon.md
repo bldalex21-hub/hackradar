@@ -1,4 +1,4 @@
-# Rules Radar: Dark Factory Hackathon
+# HackRadar: Dark Factory Hackathon
 
 - **Organizer:** Starfield Labs
 - **Source:** <https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon>

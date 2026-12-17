@@ -3,15 +3,15 @@ import tempfile
 import unittest
 from unittest import mock
 
-from rules_radar.cli import build_report, main
-from rules_radar.web import PAGE
+from hackradar.cli import build_report, main
+from hackradar.web import PAGE
 
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 
 
 class CliTests(unittest.TestCase):
     def test_cli_default_tz_europe_bucharest(self):
-        with mock.patch("rules_radar.cli.run_pipeline") as fake:
+        with mock.patch("hackradar.cli.run_pipeline") as fake:
             rc = main(["https://example.com/"])
         self.assertEqual(rc, 0)
         fake.assert_called_once()
@@ -19,9 +19,9 @@ class CliTests(unittest.TestCase):
 
     def test_build_report_default_tz(self):
         with mock.patch(
-            "rules_radar.cli.fetcher.fetch_page",
+            "hackradar.cli.fetcher.fetch_page",
             return_value=("https://example.com/", "<html><body>Hi</body></html>"),
-        ), mock.patch("rules_radar.cli.fetcher.discover_links", return_value=[]):
+        ), mock.patch("hackradar.cli.fetcher.discover_links", return_value=[]):
             report = build_report("https://example.com/", no_llm=True)
         self.assertEqual(report["meta"]["tz"], "Europe/Bucharest")
         self.assertIn("Europe/Bucharest", report["markdown"])
@@ -37,9 +37,9 @@ class CliTests(unittest.TestCase):
             return url, f"<html><body>Page {url}</body></html>"
 
         with mock.patch(
-            "rules_radar.cli.fetcher.fetch_page", side_effect=fake_fetch
+            "hackradar.cli.fetcher.fetch_page", side_effect=fake_fetch
         ), mock.patch(
-            "rules_radar.cli.fetcher.discover_links",
+            "hackradar.cli.fetcher.discover_links",
             return_value=[
                 "https://example.com/rules",
                 "https://example.com/rules/",
@@ -59,7 +59,7 @@ class CliTests(unittest.TestCase):
     def test_file_flag_scans_local_html_without_links(self):
         fixture = os.path.join(FIXTURES, "demo_injection.html")
         with tempfile.TemporaryDirectory() as out_dir:
-            with mock.patch("rules_radar.cli.fetcher.discover_links") as discover:
+            with mock.patch("hackradar.cli.fetcher.discover_links") as discover:
                 rc = main(
                     ["--file", fixture, "--no-llm", "--out", out_dir]
                 )

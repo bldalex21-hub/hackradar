@@ -1,4 +1,4 @@
-# Rules Radar: ContextCon
+# HackRadar: ContextCon
 
 - **Organizer:** Yugabyte (presenting sponsor); run on HackerEarth
 - **Source:** <https://www.hackerearth.com/lp/challenges/contextcon>

@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from rules_radar.fetch import discover_links, html_to_text, normalize_url
+from hackradar.fetch import discover_links, html_to_text, normalize_url
 
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 

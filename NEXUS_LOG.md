@@ -1,4 +1,4 @@
-# NEXUS_LOG - how Fireworks Nexus was used to build Rules Radar
+# NEXUS_LOG - how Fireworks Nexus was used to build HackRadar
 
 Times are Europe/Bucharest (UTC+2).
 
@@ -15,15 +15,15 @@ All coding sessions: `OPENCODE_CONFIG=../nexus-opencode.json opencode2 run --aut
 
 | Time (EET) | Session | Task | Result | Tokens in / out / reasoning / cache-read | Est. cost |
 |---|---|---|---|---|---|
-| 08:21-08:28 | rules-radar-build | Implement SPEC.md from scratch | 8 modules, CLI, local web page, 32 offline tests passing | 130k / 18k / 36k / 829k | $0.53 |
-| 08:30 | rules-radar-fix1 | FIXES-1.md: timezone default, URL dedupe, scanner rewrite (directive vs. hidden-AI-text), max_tokens, --file, demo fixture | 53 tests passing | 66k / 18k / 14k / 336k | $0.08 |
-| 08:31 | rules-radar-fix2 | FIXES-2.md: visible-overlap rule, script comments | 57 tests passing | 79k / 5k / 6k / 256k | $0.05 |
-| 08:32-08:33 | rules-radar-fix3 | FIXES-3.md: root-cause of the Fireworks nav false positive (repeated words counted once -> 58.5% overlap), code-like comments, whole-word "AI" | 61 tests passing; 0 false positives on the real pages | 102k / 8k / 14k / 827k | $0.08 |
+| 08:21-08:28 | hackradar-build | Implement SPEC.md from scratch | 8 modules, CLI, local web page, 32 offline tests passing | 130k / 18k / 36k / 829k | $0.53 |
+| 08:30 | hackradar-fix1 | FIXES-1.md: timezone default, URL dedupe, scanner rewrite (directive vs. hidden-AI-text), max_tokens, --file, demo fixture | 53 tests passing | 66k / 18k / 14k / 336k | $0.08 |
+| 08:31 | hackradar-fix2 | FIXES-2.md: visible-overlap rule, script comments | 57 tests passing | 79k / 5k / 6k / 256k | $0.05 |
+| 08:32-08:33 | hackradar-fix3 | FIXES-3.md: root-cause of the Fireworks nav false positive (repeated words counted once -> 58.5% overlap), code-like comments, whole-word "AI" | 61 tests passing; 0 false positives on the real pages | 102k / 8k / 14k / 827k | $0.08 |
 
 Coding total: about $0.73 (estimate).
 
-## Runtime: Rules Radar's own model calls
-Rules Radar calls `https://api.fireworks.ai/inference/v1/chat/completions` with model `auto` (Nexus Auto, open-weight only) using the same Nexus key from the environment. The response `model` field shows which open model served each call; Rules Radar prints it in the Usage section.
+## Runtime: HackRadar's own model calls
+HackRadar calls `https://api.fireworks.ai/inference/v1/chat/completions` with model `auto` (Nexus Auto, open-weight only) using the same Nexus key from the environment. The response `model` field shows which open model served each call; HackRadar prints it in the Usage section.
 
 | Run | Page | Served model | Cost |
 |---|---|---|---|

@@ -1,4 +1,4 @@
-# Rules Radar: Fireworks Ultra-fast Buildathon
+# HackRadar: Fireworks Ultra-fast Buildathon
 
 - **Organizer:** Fireworks AI (Fireworks Nexus), event powered by HackerSquad
 - **Source:** <https://ultra-fast-buildathon.fireworks.ai/rules>

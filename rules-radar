@@ -1,7 +1,0 @@
-#!/usr/bin/env python3
-"""Rules Radar command-line entry point: ./rules-radar URL [options]"""
-
-from rules_radar.cli import main
-
-if __name__ == "__main__":
-    raise SystemExit(main())

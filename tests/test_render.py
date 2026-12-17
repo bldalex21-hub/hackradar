@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import datetime, timezone
 
-from rules_radar.render import to_json, to_markdown
+from hackradar.render import to_json, to_markdown
 
 RESULT = {
     "name": "Ultra Hack 2026",
@@ -87,7 +87,7 @@ class MarkdownTests(unittest.TestCase):
         self.md = to_markdown(copy.deepcopy(RESULT), copy.deepcopy(FINDINGS), copy.deepcopy(META))
 
     def test_header_and_sources(self):
-        self.assertIn("# Rules Radar: Ultra Hack 2026", self.md)
+        self.assertIn("# HackRadar: Ultra Hack 2026", self.md)
         self.assertIn("<https://example.com/>", self.md)
         self.assertIn("<https://example.com/rules>", self.md)
         self.assertIn("Europe/Bucharest", self.md)

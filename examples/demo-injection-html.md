@@ -1,4 +1,4 @@
-# Rules Radar: DEMO page for Rules Radar - not a real hackathon
+# HackRadar: DEMO page for HackRadar - not a real hackathon
 
 - **Source:** <./tests/fixtures/demo_injection.html>
 - **Generated:** 2026-12-17 08:33 EET (user timezone: Europe/Bucharest)

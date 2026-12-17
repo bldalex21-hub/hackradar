@@ -2,7 +2,7 @@ import copy
 import unittest
 from unittest import mock
 
-from rules_radar.extract import extract
+from hackradar.extract import extract
 
 FAKE_RESULT = {
     "name": "Ultra Hack 2026",
@@ -53,7 +53,7 @@ PAGES = [
 class ExtractTests(unittest.TestCase):
     def _extract(self, tz="Europe/Bucharest"):
         with mock.patch(
-            "rules_radar.extract.chat_json",
+            "hackradar.extract.chat_json",
             return_value=copy.deepcopy(FAKE_RESULT),
         ) as fake:
             result = extract(copy.deepcopy(PAGES), tz)
@@ -91,7 +91,7 @@ class ExtractTests(unittest.TestCase):
     def test_page_text_truncated_to_budget(self):
         big = [{"url": f"https://example.com/p{i}", "text": "x" * 50000} for i in range(3)]
         with mock.patch(
-            "rules_radar.extract.chat_json",
+            "hackradar.extract.chat_json",
             return_value=copy.deepcopy(FAKE_RESULT),
         ) as fake:
             extract(big, "UTC")

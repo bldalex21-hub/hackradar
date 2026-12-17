@@ -1,4 +1,4 @@
-"""Command-line interface for Rules Radar."""
+"""Command-line interface for HackRadar."""
 
 import argparse
 import os
@@ -165,7 +165,7 @@ def run_pipeline(
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        prog="rules-radar",
+        prog="hackradar",
         description="Turn hackathon rules pages into a dated checklist.",
     )
     parser.add_argument("url", nargs="?", help="hackathon URL")

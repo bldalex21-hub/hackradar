@@ -1,6 +1,6 @@
-# Rules Radar
+# HackRadar
 
-Rules Radar is a hackathon rules checker for solo builders and small teams.
+HackRadar is a hackathon rules checker for solo builders and small teams.
 Give it a hackathon URL and it returns a **dated checklist** (Markdown + JSON)
 — deadlines in *your* timezone, deliverables, eligibility, judging, prizes,
 payout, disqualifiers — plus warnings about **hidden text aimed at AI agents**
@@ -21,23 +21,23 @@ Python 3.13, standard library only — no pip installs.
 
 ```bash
 export FIREWORKS_API_KEY=...   # required unless you use --no-llm
-./rules-radar https://example.com/hackathon --tz Europe/Bucharest
+python -m hackradar https://example.com/hackathon --tz Europe/Bucharest
 # -> out/example.com-hackathon.md and out/example.com-hackathon.json
 
-./rules-radar https://example.com/hackathon --no-llm   # fetch + hidden scan only
-./rules-radar https://example.com/hackathon --out out/ --max-pages 6
-./rules-radar --file tests/fixtures/demo_injection.html --no-llm  # local HTML, no link discovery
+python -m hackradar https://example.com/hackathon --no-llm   # fetch + hidden scan only
+python -m hackradar https://example.com/hackathon --out out/ --max-pages 6
+python -m hackradar --file tests/fixtures/demo_injection.html --no-llm  # local HTML, no link discovery
 ```
 
 `--tz` defaults to `Europe/Bucharest` (CLI, web form, and report header).
 
-Optional env vars: `RULES_RADAR_MODEL` (default `auto`, Fireworks Nexus Auto),
-`RULES_RADAR_MAX_TOKENS` (default `6000`).
+Optional env vars: `HACKRADAR_MODEL` (default `auto`, Fireworks Nexus Auto),
+`HACKRADAR_MAX_TOKENS` (default `6000`).
 
 Minimal local web UI (127.0.0.1 only, no external JS/CSS):
 
 ```bash
-python -m rules_radar.web --port 8765
+python -m hackradar.web --port 8765
 ```
 
 Run the tests (no network needed):
@@ -49,7 +49,7 @@ python3 -m unittest discover -s tests -v
 ## Example output
 
 ```markdown
-# Rules Radar: Ultra Hack 2026
+# HackRadar: Ultra Hack 2026
 - **Organizer:** Example Org
 - **Source:** <https://example.com/>
 - **Generated:** 2026-12-17 08:30 UTC (user timezone: Europe/Bucharest)

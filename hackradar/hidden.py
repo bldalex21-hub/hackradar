@@ -1,4 +1,4 @@
-"""Hidden-text and prompt-injection scanning for Rules Radar.
+"""Hidden-text and prompt-injection scanning for HackRadar.
 
 Page HTML is UNTRUSTED DATA. This module only *reports* on suspicious
 content; it never executes or obeys anything found in the pages.

@@ -1,6 +1,6 @@
-"""Minimal local web UI for Rules Radar.
+"""Minimal local web UI for HackRadar.
 
-Run: python -m rules_radar.web --port 8765
+Run: python -m hackradar.web --port 8765
 Serves on 127.0.0.1 only, with no external JS or CSS.
 """
 
@@ -16,7 +16,7 @@ PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Rules Radar</title>
+<title>HackRadar</title>
 <style>
 body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #111; }
 form { margin: 1rem 0; }
@@ -26,7 +26,7 @@ pre { background: #f4f4f4; border: 1px solid #ddd; padding: 1rem; overflow-x: au
 </style>
 </head>
 <body>
-<h1>Rules Radar</h1>
+<h1>HackRadar</h1>
 <p>Paste a hackathon URL to get a dated checklist (deadlines, deliverables,
 disqualifiers) and warnings about hidden text aimed at AI agents.</p>
 <form method="post" action="/">
@@ -47,8 +47,8 @@ disqualifiers) and warnings about hidden text aimed at AI agents.</p>
 RESULTS = {}
 
 
-class RulesRadarHandler(BaseHTTPRequestHandler):
-    server_version = "RulesRadar/1.0"
+class HackRadarHandler(BaseHTTPRequestHandler):
+    server_version = "HackRadar/1.0"
 
     def _send(self, status, body, content_type):
         data = body.encode("utf-8")
@@ -73,7 +73,7 @@ class RulesRadarHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header(
-                "Content-Disposition", 'attachment; filename="rules-radar.json"'
+                "Content-Disposition", 'attachment; filename="hackradar.json"'
             )
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
@@ -115,12 +115,12 @@ class RulesRadarHandler(BaseHTTPRequestHandler):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        prog="rules_radar.web", description="Rules Radar local web UI"
+        prog="hackradar.web", description="HackRadar local web UI"
     )
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args(argv)
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), RulesRadarHandler)
-    print(f"Rules Radar web UI on http://127.0.0.1:{args.port} (Ctrl-C to stop)")
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), HackRadarHandler)
+    print(f"HackRadar web UI on http://127.0.0.1:{args.port} (Ctrl-C to stop)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

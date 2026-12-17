@@ -98,7 +98,7 @@ def to_markdown(result, hidden_findings, meta):
         now = _parse_iso(now) or datetime.now(timezone.utc)
 
     lines = []
-    lines.append(f"# Rules Radar: {result.get('name') or 'Hackathon'}")
+    lines.append(f"# HackRadar: {result.get('name') or 'Hackathon'}")
     lines.append("")
     if result.get("organizer"):
         lines.append(f"- **Organizer:** {result['organizer']}")

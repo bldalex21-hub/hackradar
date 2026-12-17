@@ -1,4 +1,4 @@
-"""Rules Radar: a hackathon rules checker for solo builders and small teams.
+"""HackRadar: a hackathon rules checker for solo builders and small teams.
 
 Input: a hackathon URL.
 Output: a dated checklist (Markdown + JSON) and warnings about hidden text

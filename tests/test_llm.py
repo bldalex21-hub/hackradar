@@ -3,7 +3,7 @@ import os
 import unittest
 from unittest import mock
 
-from rules_radar import llm
+from hackradar import llm
 
 
 class _FakeResponse:
@@ -42,7 +42,7 @@ class LlmTests(unittest.TestCase):
         with mock.patch.dict(
             os.environ, {"FIREWORKS_API_KEY": "test-key"}, clear=False
         ), mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
-            os.environ.pop("RULES_RADAR_MAX_TOKENS", None)
+            os.environ.pop("HACKRADAR_MAX_TOKENS", None)
             result = llm.chat_json([{"role": "user", "content": "hi"}])
         return result, captured["body"]
 
@@ -69,7 +69,7 @@ class LlmTests(unittest.TestCase):
 
         with mock.patch.dict(
             os.environ,
-            {"FIREWORKS_API_KEY": "test-key", "RULES_RADAR_MAX_TOKENS": "1234"},
+            {"FIREWORKS_API_KEY": "test-key", "HACKRADAR_MAX_TOKENS": "1234"},
             clear=False,
         ), mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
             llm.chat_json([{"role": "user", "content": "hi"}])

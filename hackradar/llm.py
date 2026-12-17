@@ -45,14 +45,14 @@ def chat_json(messages):
             "FIREWORKS_API_KEY is not set (use --no-llm to skip AI extraction)"
         )
     raw_max_tokens = os.environ.get(
-        "RULES_RADAR_MAX_TOKENS", str(DEFAULT_MAX_TOKENS)
+        "HACKRADAR_MAX_TOKENS", str(DEFAULT_MAX_TOKENS)
     )
     try:
         max_tokens = max(1, int(raw_max_tokens))
     except ValueError:
         max_tokens = DEFAULT_MAX_TOKENS
     payload = {
-        "model": os.environ.get("RULES_RADAR_MODEL", DEFAULT_MODEL),
+        "model": os.environ.get("HACKRADAR_MODEL", DEFAULT_MODEL),
         "temperature": 0,
         "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},

@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from rules_radar.hidden import scan_hidden
+from hackradar.hidden import scan_hidden
 
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 
