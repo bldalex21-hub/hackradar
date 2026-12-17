@@ -31,7 +31,7 @@ Rules Radar calls `https://api.fireworks.ai/inference/v1/chat/completions` with 
 | v0.1 | dark factory | kimi-k3p1-pro-ultrafast (7.7k output tokens) | $0.2514 |
 | v0.1 | contextcon | glm-5p3 | $0.0238 |
 | fix1 | fireworks / dark factory / contextcon / demo | glm-5p3 / deepseek-v4p1-flash / glm-5p3 / glm-5p3 | $0.0102 / $0.0081 / $0.0119 / $0.0019 |
-| final | fireworks / dark factory / contextcon / demo | (see examples/*.md) | $0.0064 / $0.0050 / $0.0048 / $0.0009 |
+| final | fireworks / dark factory / contextcon / demo | deepseek-v4p1-flash-1214-ultrafast / deepseek-v4p1-flash-1214-ultrafast / deepseek-v4p1-flash-1214-ultrafast / deepseek-v4p1-flash-1214-ultrafast | $0.0064 / $0.0050 / $0.0048 / $0.0009 |
 
 The expensive Kimi call ($0.25) led to the max_tokens cap and the "concise values" prompt in fix 1; later runs cost under 1.2 cents per hackathon.
 
