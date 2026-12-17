@@ -1,0 +1,265 @@
+{
+  "generated_at": "2026-12-17T06:33:25.061432+00:00",
+  "source_urls": [
+    "https://ultra-fast-buildathon.fireworks.ai/rules",
+    "https://ultra-fast-buildathon.fireworks.ai/what-to-submit",
+    "https://ultra-fast-buildathon.fireworks.ai"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 31,
+  "usage": [
+    {
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "prompt_tokens": 3818,
+      "completion_tokens": 3391,
+      "cost": 0.00635361
+    }
+  ],
+  "result": {
+    "name": "Fireworks Ultra-fast Buildathon",
+    "organizer": "Fireworks AI (Fireworks Nexus), event powered by HackerSquad",
+    "deadlines": [
+      {
+        "label": "Build period begins / live kickoff",
+        "datetime_original": "Live kickoff Monday, December 14",
+        "iso_utc": null,
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules",
+        "local": null
+      },
+      {
+        "label": "Nexus access goes out by email",
+        "datetime_original": "Mon, Dec 14",
+        "iso_utc": null,
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": null
+      },
+      {
+        "label": "Nexus setup",
+        "datetime_original": "Tue, Dec 15, 02:00 UTC",
+        "iso_utc": "2026-12-15T02:00:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": "2026-12-15 04:00 EET"
+      },
+      {
+        "label": "Live kickoff",
+        "datetime_original": "Live kickoff at 02:30 (Tue, Dec 15, 02:00 UTC)",
+        "iso_utc": "2026-12-15T02:30:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": "2026-12-15 04:30 EET"
+      },
+      {
+        "label": "Live build on Discord",
+        "datetime_original": "Wed, Dec 16, 03:00 UTC",
+        "iso_utc": "2026-12-16T03:00:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": "2026-12-16 05:00 EET"
+      },
+      {
+        "label": "Technical office hours",
+        "datetime_original": "Technical office hours at 16:00 (Wed, Dec 16, 03:00 UTC)",
+        "iso_utc": "2026-12-16T16:00:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": "2026-12-16 18:00 EET"
+      },
+      {
+        "label": "Early demos",
+        "datetime_original": "Thu, Dec 17, 02:00 UTC",
+        "iso_utc": "2026-12-17T02:00:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": "2026-12-17 04:00 EET"
+      },
+      {
+        "label": "Prototype showcase; HackerSquad submissions open",
+        "datetime_original": "Fri, Dec 18",
+        "iso_utc": null,
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": null
+      },
+      {
+        "label": "Submission walkthrough; final build sprint",
+        "datetime_original": "Sat, Dec 19, 03:00 UTC",
+        "iso_utc": "2026-12-19T03:00:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": "2026-12-19 05:00 EET"
+      },
+      {
+        "label": "Submission office hours",
+        "datetime_original": "Sun, Dec 20, 18:00 UTC",
+        "iso_utc": "2026-12-20T18:00:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": "2026-12-20 20:00 EET"
+      },
+      {
+        "label": "Submissions due",
+        "datetime_original": "Sunday, December 20, 2026 at 11:59 PM PST (Monday, December 21 at 07:59 UTC)",
+        "iso_utc": "2026-12-21T07:59:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules",
+        "local": "2026-12-21 09:59 EET"
+      },
+      {
+        "label": "Wrap-up",
+        "datetime_original": "Wrap-up at 18:00 (Mon, Dec 21, 07:59 UTC)",
+        "iso_utc": "2026-12-21T18:00:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": "2026-12-21 20:00 EET"
+      },
+      {
+        "label": "Judging",
+        "datetime_original": "Judging is planned for Monday, December 21",
+        "iso_utc": "2026-12-21T18:30:00+00:00",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules",
+        "local": "2026-12-21 20:30 EET"
+      },
+      {
+        "label": "Winners announced",
+        "datetime_original": "Date to be announced",
+        "iso_utc": null,
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai",
+        "local": null
+      }
+    ],
+    "deliverables": [
+      {
+        "item": "Project overview",
+        "details": "Describe the intended user, the problem, and your approach.",
+        "limits": null
+      },
+      {
+        "item": "Public GitHub repository",
+        "details": "Create a public GitHub repository for judges to review your project.",
+        "limits": null
+      },
+      {
+        "item": "Demo video on HackerSquad",
+        "details": "Explain the problem, run the project on screen with a real input, show a specific use of Nexus, and state your favorite Nexus feature.",
+        "limits": "Video length, other presenter requirements, and caption guidelines are pending."
+      },
+      {
+        "item": "Human narration in demo video",
+        "details": "Demo video must include a human speaker explaining the project; native language allowed.",
+        "limits": "AI-generated voiceovers are strictly prohibited."
+      },
+      {
+        "item": "Builder and track information",
+        "details": "List every builder who contributed, your track, coding agent, and Nexus model option.",
+        "limits": null
+      },
+      {
+        "item": "Private Nexus usage proof",
+        "details": "Redacted Nexus dashboard screenshot from each builder's registered account showing models used, usage or spend during the build window, estimated savings, plus a short note linking Nexus activity to the project.",
+        "limits": "Keep credentials, private prompts, payment details, and unrelated project data out of the proof; use the designated private channel."
+      },
+      {
+        "item": "Submission via HackerSquad",
+        "details": "Submit through HackerSquad; organizers will publish the exact intake link and instructions.",
+        "limits": "One submission per project under your chosen track and model."
+      }
+    ],
+    "eligibility": [
+      "Every builder must register individually, report country or region of residence, and receive approval before competing.",
+      "Register with the email address you use or plan to use for Fireworks Nexus.",
+      "Every builder must be at least 18 on the date they apply, or older if their place of residence sets a higher age of legal adulthood.",
+      "A parent or guardian cannot apply on a minor's behalf.",
+      "Build from a location where Fireworks Nexus and your selected model option are permitted and available.",
+      "Solo builders and teams of up to five people (Indie and Startup tracks).",
+      "Each team enters one track and one model option.",
+      "Applicable sanctions, export controls, and local contest law can affect eligibility.",
+      "At a YC or a16z speedrun company? You're invited, along with indie builders and other teams."
+    ],
+    "judging": [
+      {
+        "criterion": "How well the project uses Nexus (required)",
+        "weight": null
+      },
+      {
+        "criterion": "Originality, ambition, and whether the build works end to end (Indie track)",
+        "weight": null
+      },
+      {
+        "criterion": "Technical execution and whether customers could use it tomorrow (Startup track)",
+        "weight": null
+      },
+      {
+        "criterion": "Verified Nexus use is a requirement for prize eligibility; token count, spend, and estimated savings earn no judging points",
+        "weight": null
+      }
+    ],
+    "prizes": [
+      {
+        "place_or_category": "Total prize pool (up to)",
+        "amount": "100,000",
+        "currency": "USD"
+      }
+    ],
+    "payout": {
+      "method": null,
+      "timing": null,
+      "kyc": "Selection is provisional until organizers verify eligibility and the authorized recipient; provide requested tax or payment documents through the private payout channel."
+    },
+    "disqualifiers": [
+      {
+        "rule": "AI-generated voiceovers prohibited",
+        "quote": "AI-generated voiceovers are strictly prohibited and make your submission ineligible.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      },
+      {
+        "rule": "Demo video must include a human speaker",
+        "quote": "Your demo video must include a human speaker explaining your project.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/what-to-submit"
+      },
+      {
+        "rule": "Fabricated evidence",
+        "quote": "Fabricated usage, results, or contributions may disqualify an entry.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      },
+      {
+        "rule": "Conduct violations",
+        "quote": "Harassment, plagiarism, fabricated evidence, and interference with judging or another team will result in disqualification.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      },
+      {
+        "rule": "One submission per project",
+        "quote": "Submit each project once under your chosen track and model.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      },
+      {
+        "rule": "Project must be new and started during the build period",
+        "quote": "Start the project during the build period, beginning Monday, December 14.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      },
+      {
+        "rule": "Nexus use must be verifiable and matched to the builder's account",
+        "quote": "Signup or subscription activation alone is insufficient.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      },
+      {
+        "rule": "Only use materials you have permission to use and share",
+        "quote": "Use only code, models, libraries, frameworks, and datasets that you have permission to use and share.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      },
+      {
+        "rule": "Keep credentials and private data out of public links and demos",
+        "quote": "Keep credentials, personal information, and confidential material out of public links and demos.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      },
+      {
+        "rule": "Links must stay accessible to judges",
+        "quote": "Judges can only score entries they can review.",
+        "source_url": "https://ultra-fast-buildathon.fireworks.ai/rules"
+      }
+    ],
+    "unknowns": [
+      "Final judging criteria and weights are pending.",
+      "Video length, other presenter requirements, and caption guidelines are pending.",
+      "Award values, allocation, eligible locations, and whether geography is checked for every teammate or the designated recipient will be published.",
+      "How finalists are selected, how scores determine placements, and how judges resolve ties will be published.",
+      "Winners announcement date to be announced.",
+      "Exact HackerSquad intake link and instructions to be published.",
+      "Eligible locations for participation and for receiving prizes to be confirmed before applications open.",
+      "Payer name, claim deadlines, payment timing, and any withholding to be announced.",
+      "Event support channel to be published.",
+      "Verification steps to be posted before submissions open."
+    ]
+  },
+  "hidden_findings": []
+}

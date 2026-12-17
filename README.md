@@ -116,7 +116,9 @@ python3 -m unittest discover -s tests -v
 This project was built during the **Fireworks Ultra-fast Buildathon
 (December 2026)** using the **OpenCode coding agent** connected to
 **Fireworks Nexus** (Nexus Auto; open-weight models only, since no
-closed-model keys were connected). The human operator wrote the spec
-(`SPEC.md`) and reviewed and tested the result. Runtime extraction in Rules
+closed-model keys were connected). The builder (bLd) chose the idea and approves every release. The specs
+(`SPEC.md`, `FIXES-1.md` to `FIXES-3.md`), the real-page testing and the review were
+done by bLd's AI assistant (Goji), which drove OpenCode; OpenCode on Nexus
+wrote the code and tests. See `NEXUS_LOG.md` for every step. Runtime extraction in Rules
 Radar itself also uses Fireworks open-weight models via the Fireworks
 inference API.

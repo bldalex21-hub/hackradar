@@ -10,3 +10,30 @@ Times are Europe/Bucharest (UTC+2).
 - 08:26 Direct API check with model "auto": response model field = `deepseek-v4p1-flash-1214-ultrafast` (open-weight DeepSeek V4.1 Flash), 47 tokens, cost $0.000032.
 
 ## Build steps (OpenCode + Nexus Auto)
+
+All coding sessions: `OPENCODE_CONFIG=../nexus-opencode.json opencode2 run --auto -m nexus-fireworks/auto "<task>"` (OpenCode 2.5.1). Session costs below are OpenCode's own estimates from the token usage Fireworks returned; the Nexus dashboard is the source of truth.
+
+| Time (EET) | Session | Task | Result | Tokens in / out / reasoning / cache-read | Est. cost |
+|---|---|---|---|---|---|
+| 08:21-08:28 | rules-radar-build | Implement SPEC.md from scratch | 8 modules, CLI, local web page, 32 offline tests passing | 130k / 18k / 36k / 829k | $0.53 |
+| 08:30 | rules-radar-fix1 | FIXES-1.md: timezone default, URL dedupe, scanner rewrite (directive vs. hidden-AI-text), max_tokens, --file, demo fixture | 53 tests passing | 66k / 18k / 14k / 336k | $0.08 |
+| 08:31 | rules-radar-fix2 | FIXES-2.md: visible-overlap rule, script comments | 57 tests passing | 79k / 5k / 6k / 256k | $0.05 |
+| 08:32-08:33 | rules-radar-fix3 | FIXES-3.md: root-cause of the Fireworks nav false positive (repeated words counted once -> 58.5% overlap), code-like comments, whole-word "AI" | 61 tests passing; 0 false positives on the real pages | 102k / 8k / 14k / 827k | $0.08 |
+
+Coding total: about $0.73 (estimate).
+
+## Runtime: Rules Radar's own model calls
+Rules Radar calls `https://api.fireworks.ai/inference/v1/chat/completions` with model `auto` (Nexus Auto, open-weight only) using the same Nexus key from the environment. The response `model` field shows which open model served each call; Rules Radar prints it in the Usage section.
+
+| Run | Page | Served model | Cost |
+|---|---|---|---|
+| v0.1 | fireworks rules | deepseek-v4p1-flash-1214-ultrafast | $0.0082 |
+| v0.1 | dark factory | kimi-k3p1-pro-ultrafast (7.7k output tokens) | $0.2514 |
+| v0.1 | contextcon | glm-5p3 | $0.0238 |
+| fix1 | fireworks / dark factory / contextcon / demo | glm-5p3 / deepseek-v4p1-flash / glm-5p3 / glm-5p3 | $0.0102 / $0.0081 / $0.0119 / $0.0019 |
+| final | fireworks / dark factory / contextcon / demo | (see examples/*.md) | $0.0064 / $0.0050 / $0.0048 / $0.0009 |
+
+The expensive Kimi call ($0.25) led to the max_tokens cap and the "concise values" prompt in fix 1; later runs cost under 1.2 cents per hackathon.
+
+## Favorite Nexus feature
+Nexus Auto routing plus one-command setup: `nexus opencode` connected OpenCode to Fireworks without hand-editing config, and Auto picked a different open model per turn (DeepSeek V4.1 Flash, GLM 5.3, Kimi K3.1 Pro). Example: the first build session (spec to 8 modules and 32 passing tests) took about 7 minutes, and each fix round took under a minute.

@@ -1,0 +1,260 @@
+{
+  "generated_at": "2026-12-17T06:33:29.894044+00:00",
+  "source_urls": [
+    "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+    "https://starfieldlabs.ai/partners/become-a-partner",
+    "https://starfieldlabs.ai/faq",
+    "https://starfieldlabs.ai/hackathon-rules",
+    "https://starfieldlabs.ai/terms"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 312,
+  "usage": [
+    {
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "prompt_tokens": 10109,
+      "completion_tokens": 3227,
+      "cost": 0.004963725
+    }
+  ],
+  "result": {
+    "name": "Dark Factory Hackathon",
+    "organizer": "Starfield Labs",
+    "deadlines": [
+      {
+        "label": "Registration opens",
+        "datetime_original": "Nov 18, 2026, 13:33 GMT+1",
+        "iso_utc": "2026-11-18T12:33:00+00:00",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+        "local": "2026-11-18 14:33 EET"
+      },
+      {
+        "label": "Kick-off",
+        "datetime_original": "Dec 14, 2026, 18:00 GMT+1",
+        "iso_utc": "2026-12-14T17:00:00+00:00",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+        "local": "2026-12-14 19:00 EET"
+      },
+      {
+        "label": "Build window",
+        "datetime_original": "Dec 14 to Dec 21 · 7 days",
+        "iso_utc": null,
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+        "local": null
+      },
+      {
+        "label": "Closes / registration and submissions close",
+        "datetime_original": "Dec 21, 2026, 18:00 GMT+1",
+        "iso_utc": "2026-12-21T17:00:00+00:00",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+        "local": "2026-12-21 19:00 EET"
+      },
+      {
+        "label": "Submission deadline (stated in UTC)",
+        "datetime_original": "Mon, 21 Dec, 17:00 UTC",
+        "iso_utc": "2026-12-21T17:00:00+00:00",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+        "local": "2026-12-21 19:00 EET"
+      }
+    ],
+    "deliverables": [
+      {
+        "item": "Public GitHub repository",
+        "details": "Submitted from the event hub; includes room.json (BAND room download), usage.json, README.md and FACTORY.md; must pass harness check on a fresh clone",
+        "limits": "Public repo; harness check must pass on a fresh clone"
+      },
+      {
+        "item": "PDF presentation",
+        "details": "Slide deck submitted with the entry",
+        "limits": "PDF"
+      },
+      {
+        "item": "Demo video",
+        "details": "YouTube link to a video of your factory working",
+        "limits": "YouTube link"
+      },
+      {
+        "item": "BAND room log (room.json)",
+        "details": "Download the room as room.json; the room your band works in is part of what you submit",
+        "limits": null
+      },
+      {
+        "item": "usage.json",
+        "details": "Usage file created for the submission; seats on harnesses other than Claude Code or Codex must be reported in FACTORY.md instead",
+        "limits": null
+      },
+      {
+        "item": "README.md and FACTORY.md",
+        "details": "FACTORY.md and mandates/ must be enough to set the factory up and explain design choices, cost in time and model spend, and recovery from bad work",
+        "limits": null
+      },
+      {
+        "item": "Generic mandate files",
+        "details": "One mandate file per seat, named after the seat, starting with its Harness: and Model:",
+        "limits": "No endpoint paths, field names or error codes"
+      },
+      {
+        "item": "General platform submission fields",
+        "details": "Project title, short and long description, tracks and technologies, video, slides, code repo, live demo URL, optional cover image",
+        "limits": "Title up to 80 chars; short description up to 280 chars; long description at least 100 words; video up to 5 minutes, MP4/WebM up to 300 MB; slides PDF up to 50 MB"
+      }
+    ],
+    "eligibility": [
+      "Teams of 1 to 6 people, fully online, free to join",
+      "Anyone with a Starfield Labs account, unless the event page lists specific eligibility rules",
+      "Must be 16 or older (some events require 18+)",
+      "BAND is required to be eligible for prizes",
+      "Organizers and mentors may build but cannot win prizes or judge",
+      "Should be comfortable working with coding agents and models; students, indie hackers and small teams welcome"
+    ],
+    "judging": [
+      {
+        "criterion": "Factory (generic, effective, reusable)",
+        "weight": "25%"
+      },
+      {
+        "criterion": "Exposure score",
+        "weight": "30%"
+      },
+      {
+        "criterion": "Agent Teamwork (collaboration, autonomy)",
+        "weight": "25%"
+      },
+      {
+        "criterion": "App",
+        "weight": "20%"
+      }
+    ],
+    "prizes": [
+      {
+        "place_or_category": "Prize pool",
+        "amount": "$3,500",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "BAND · top 3",
+        "amount": "$1,500",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Starfield · top 3",
+        "amount": "$2,000",
+        "currency": "USD"
+      }
+    ],
+    "payout": {
+      "method": null,
+      "timing": null,
+      "kyc": "Winners may need to prove their identity and eligibility, and are responsible for their own taxes unless the prize terms say otherwise."
+    },
+    "disqualifiers": [
+      {
+        "rule": "Hand-built code does not count; stage code must come from your seats' work in the BAND room",
+        "quote": "A stage counts only if its code came out of your seats' work in the BAND room.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Code written to the tests disqualifies you",
+        "quote": "Code written to the tests disqualifies you.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Mandates must be generic, not task-specific",
+        "quote": "A mandate says how a seat works, not what this task needs: no endpoint paths, field names or error codes.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "BAND required for prize eligibility",
+        "quote": "BAND is required to be eligible for prizes.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Gate: roster of three or more distinct BAND Desktop seats, each with a mandate file named after the seat naming its harness and model",
+        "quote": "Your roster lists three or more distinct BAND Desktop seats that you set up, each with a mandate file named after the seat that names its harness and model.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Gate: room log must show two of your own seats messaging each other by @handle with a reply in each direction",
+        "quote": "Your room log shows two of your own seats messaging each other by @handle, with a reply in each direction.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Gate: stage-1/builds must build and serve from a clean container by following its RUN.md",
+        "quote": "stage-1/builds and serves from a clean container by following its RUN.md.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Gate: mandates generic and code written to the spec, not the tests",
+        "quote": "Your mandates are generic, and your code is written to the spec, not to the tests.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "No human steering in the submitted run",
+        "quote": "in the run you submit, the task you dispatch for each stage is the only human input.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Submitted run must use a fresh room, fresh result repo and empty saved agent memory",
+        "quote": "Fresh room, fresh result repo, saved agent memory empty.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Service breaking a spec rule, answering after the 1-second limit, or misreporting scores 0 for that quarter",
+        "quote": "A quarter scores 0 if your service breaks a rule of the spec, answers after the 1-second limit, or reports something different from what it was told.",
+        "source_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon"
+      },
+      {
+        "rule": "Submitting work you did not create or copying another team's project",
+        "quote": "submit work they didn’t create, or copy another team’s project",
+        "source_url": "https://starfieldlabs.ai/hackathon-rules"
+      },
+      {
+        "rule": "Manipulating votes or scores",
+        "quote": "manipulate votes or scores",
+        "source_url": "https://starfieldlabs.ai/hackathon-rules"
+      },
+      {
+        "rule": "Tampering with the platform or using unauthorized automation",
+        "quote": "tamper with the platform or use unauthorized automation",
+        "source_url": "https://starfieldlabs.ai/hackathon-rules"
+      },
+      {
+        "rule": "Acting fraudulently or undermining the event",
+        "quote": "act fraudulently or undermine the event in any other way",
+        "source_url": "https://starfieldlabs.ai/hackathon-rules"
+      },
+      {
+        "rule": "Incomplete submissions may be scored lower or excluded",
+        "quote": "Incomplete submissions may be scored lower or excluded from judging.",
+        "source_url": "https://starfieldlabs.ai/hackathon-rules"
+      },
+      {
+        "rule": "One person, one account; no sharing accounts or creating accounts to bypass limits or event rules",
+        "quote": "One person, one account. Do not share your account or create accounts to get around a ban, a limit, or an event rule.",
+        "source_url": "https://starfieldlabs.ai/terms"
+      },
+      {
+        "rule": "Minimum age 16 (18 for some events)",
+        "quote": "You must be 16 or older. Some events require you to be 18 or older; those events say so in their signup form.",
+        "source_url": "https://starfieldlabs.ai/terms"
+      },
+      {
+        "rule": "Signup form conditions may be required for entry (e.g. sharing name and email with partners)",
+        "quote": "If you do not accept, you cannot enter that event.",
+        "source_url": "https://starfieldlabs.ai/terms"
+      },
+      {
+        "rule": "No automated means beyond the MCP server and granted agent access; no manipulating judging, votes or rankings",
+        "quote": "overload or disrupt the service, or use automated means beyond the MCP server and the access you granted to an agent",
+        "source_url": "https://starfieldlabs.ai/terms"
+      }
+    ],
+    "unknowns": [
+      "Payout method and timing for prize money are not stated",
+      "Full judging rubric is only in the participant guide",
+      "Any event-specific age or country eligibility restrictions are not listed",
+      "Prize terms (including any additional rights requested from winners) are not published on these pages"
+    ]
+  },
+  "hidden_findings": []
+}

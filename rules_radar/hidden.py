@@ -73,10 +73,16 @@ DIRECTIVE_PATTERNS = [
     ),
 ]
 
-# Broad AI-related words used only for hidden elements / comments.
+# Broad AI-related words used only for hidden elements / comments. "AI" is
+# matched as an exact uppercase whole word so words like "Email" or "said"
+# (or lowercase "ai") never match.
 AI_WORD_PATTERN = re.compile(
-    r"\b(?:ai|llms?|agents?|assistants?|models?|bots?)\b", re.I
+    r"\b(?:(?-i:AI)|(?i:llms?|agents?|assistants?|models?|bots?))\b"
 )
+
+# Structural page chrome (site navigation/footer/header) is layout, not a
+# targeted hidden note. Hidden directives inside it are still reported.
+CHROME_TAGS = frozenset({"nav", "footer", "header"})
 
 # Build / tag-manager comments are noise, not hidden instructions.
 _BUILD_COMMENT = re.compile(
@@ -190,12 +196,33 @@ def _overlap_words(text):
     }
 
 
+def _overlap_tokens(text):
+    return [
+        word
+        for word in re.findall(r"[a-z0-9]+", text.lower())
+        if len(word) >= 3
+    ]
+
+
 def _word_overlap_ratio(hidden_text, visible_words):
-    hidden_words = _overlap_words(hidden_text)
-    if not hidden_words:
+    # Count every hidden word occurrence, not just unique words: repeated
+    # brand/navigation words that are visible on the page are still overlap.
+    hidden_tokens = _overlap_tokens(hidden_text)
+    if not hidden_tokens:
         return 0.0
-    shared = hidden_words & visible_words
-    return len(shared) / len(hidden_words)
+    shared = sum(1 for word in hidden_tokens if word in visible_words)
+    return shared / len(hidden_tokens)
+
+
+def _looks_like_code(text):
+    lower = text.lower()
+    return (
+        "<script" in lower
+        or "function" in lower
+        or "const " in lower
+        or "=>" in text
+        or text.count("{") > 2
+    )
 
 
 class _HiddenScanner(HTMLParser):
@@ -252,9 +279,17 @@ class _HiddenScanner(HTMLParser):
             return
         reason = _hidden_reason(tag, attrs)
         covered = any(frame["reason"] for frame in self._stack)
-        self._stack.append(
-            {"tag": tag, "reason": reason, "parts": [], "covered": covered}
-        )
+        frame = {
+            "tag": tag,
+            "reason": reason,
+            "parts": [],
+            "covered": covered,
+            "has_chrome": tag in CHROME_TAGS,
+        }
+        self._stack.append(frame)
+        if tag in CHROME_TAGS:
+            for open_frame in self._stack:
+                open_frame["has_chrome"] = True
 
     def handle_startendtag(self, tag, attrs):
         if tag == "meta":
@@ -276,7 +311,13 @@ class _HiddenScanner(HTMLParser):
         if not reason or frame["covered"]:
             return  # not hidden, or an outer hidden element already covers it
         text = _clean(" ".join(frame["parts"]))
-        self._hidden_candidates.append({"reason": reason, "text": text})
+        self._hidden_candidates.append(
+            {
+                "reason": reason,
+                "text": text,
+                "has_chrome": frame["has_chrome"],
+            }
+        )
 
     # -- text, comments, meta ---------------------------------------------
 
@@ -318,6 +359,8 @@ class _HiddenScanner(HTMLParser):
                 "high",
             )
             return
+        if _looks_like_code(text):
+            return  # commented-out script/code, not an instruction
         ai_match = AI_WORD_PATTERN.search(text)
         if ai_match and _COMMENT_IMPERATIVE.search(text):
             self._add_finding(
@@ -365,6 +408,9 @@ class _HiddenScanner(HTMLParser):
                 continue
             word_count = _word_count(text)
             if word_count > MAX_HIDDEN_AI_WORDS:
+                self.hidden_elements_ignored += 1
+                continue
+            if candidate.get("has_chrome"):
                 self.hidden_elements_ignored += 1
                 continue
             ai_match = AI_WORD_PATTERN.search(text)
