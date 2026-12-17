@@ -5,3 +5,6 @@ __pycache__/
 out/
 .venv/
 plugins/
+oppllm/
+oppscan/
+realtest*/

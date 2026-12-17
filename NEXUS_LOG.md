@@ -56,3 +56,6 @@ Change: DEFAULT_MODEL is now empty; llm.resolve_model() refuses an unset model a
 
 ## Policy change: Auto allowed, Kimi rejected (2026-12-17 09:35 EET)
 bLd approved: use the Nexus router `auto`, but reject any answer served by Kimi (checked in the response `model` field and in x-served-model/x-model headers), retry up to 3 times, and record rejected attempts and their cost in the report (Usage section, `rejected_attempts` in JSON). `nexus` and `firerouter` stay blocked. Default model is `auto` again. 84 tests pass. Reason for rejecting Kimi: earlier Kimi-served runs cost ~25x more and returned invalid JSON or empty deadlines.
+
+## Opportunities run (2026-12-17 ~09:40 EET), Auto with Kimi rejection
+16 reachable pages run in full LLM mode (Devpost 403 Cloudflare challenge; Kaggle PLE, Kaggle Name That LLM, Pi Next JS-only). Cost $1.62 total, of which $1.49 is 9 rejected Kimi answers: Kimi used the full 6000 output tokens on these long pages (~$0.15-0.19 each). AMD Physical AI and TelcoRetrieve failed (Kimi 4 times in a row); Merry Shipmas failed (DeepSeek output hit the 6000-token cap 3 times, invalid JSON). Budget of $1 exceeded; no reruns.
