@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>False positive: JS line comment in chat widget script</title></head>
+<body>
+  <h1>Welcome</h1>
+  <p>This page has a chat widget script.</p>
+  <script>
+    // List the URLs where you DON'T want the chat widget
+    var chatWidgetExcludedUrls = ["/checkout", "/admin"];
+    window.chatWidget = { excluded: chatWidgetExcludedUrls };
+  </script>
+</body>
+</html>

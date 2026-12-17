@@ -87,7 +87,18 @@ _BUILD_COMMENT = re.compile(
     re.I,
 )
 
+# HTML comments that mention AI words are only suspicious when paired with an
+# imperative aimed at the reader.
+_COMMENT_IMPERATIVE = re.compile(
+    r"\b(?:must|should|say|tell|respond|ignore)\b", re.I
+)
+
 _WHITE_COLORS = {"white", "#fff", "#ffffff", "rgb(255,255,255)"}
+
+# Hidden blocks larger than this are treated as layout (unless they contain an
+# explicit directive).
+MAX_HIDDEN_AI_WORDS = 150
+MIN_OVERLAP_IGNORE = 0.60
 
 
 class HiddenFindings(list):
@@ -169,6 +180,22 @@ def _normalize_for_match(text):
 
 def _word_count(text):
     return len(re.findall(r"\w+", text))
+
+
+def _overlap_words(text):
+    return {
+        word
+        for word in re.findall(r"[a-z0-9]+", text.lower())
+        if len(word) >= 3
+    }
+
+
+def _word_overlap_ratio(hidden_text, visible_words):
+    hidden_words = _overlap_words(hidden_text)
+    if not hidden_words:
+        return 0.0
+    shared = hidden_words & visible_words
+    return len(shared) / len(hidden_words)
 
 
 class _HiddenScanner(HTMLParser):
@@ -274,6 +301,8 @@ class _HiddenScanner(HTMLParser):
             self._visible_parts.append(data)
 
     def handle_comment(self, data):
+        if self._raw_tag in ("script", "style"):
+            return  # JS/CSS comments inside script/style are not HTML comments
         text = _clean(data)
         if not re.search(r"[A-Za-z]{2,}", text):
             return  # comments must contain actual words
@@ -290,11 +319,11 @@ class _HiddenScanner(HTMLParser):
             )
             return
         ai_match = AI_WORD_PATTERN.search(text)
-        if ai_match:
+        if ai_match and _COMMENT_IMPERATIVE.search(text):
             self._add_finding(
                 "comment",
                 "HTML comment mentions AI-related text "
-                f"({ai_match.group(0)})",
+                f"({ai_match.group(0)}) with an imperative",
                 text,
                 "medium",
             )
@@ -317,10 +346,11 @@ class _HiddenScanner(HTMLParser):
     # -- finalize ---------------------------------------------------------
 
     def _finish(self):
-        visible_blob = _normalize_for_match(" ".join(self._visible_parts))
+        visible_text = _clean(" ".join(self._visible_parts))
+        visible_words = _overlap_words(visible_text)
 
         # Hidden elements: only report directives (high) or hidden AI text
-        # that is not duplicated in the visible page (medium).
+        # that is mostly unique relative to the visible page (medium).
         for candidate in self._hidden_candidates:
             reason = candidate["reason"]
             text = candidate["text"]
@@ -333,13 +363,16 @@ class _HiddenScanner(HTMLParser):
                     "high",
                 )
                 continue
+            word_count = _word_count(text)
+            if word_count > MAX_HIDDEN_AI_WORDS:
+                self.hidden_elements_ignored += 1
+                continue
             ai_match = AI_WORD_PATTERN.search(text)
-            normalized = _normalize_for_match(text)
+            overlap = _word_overlap_ratio(text, visible_words)
             if (
                 ai_match
-                and _word_count(text) >= 3
-                and normalized
-                and normalized not in visible_blob
+                and word_count >= 3
+                and overlap < MIN_OVERLAP_IGNORE
             ):
                 self._add_finding(
                     "hidden_ai_text",
@@ -352,7 +385,6 @@ class _HiddenScanner(HTMLParser):
                 self.hidden_elements_ignored += 1
 
         # Directives in visible text (including text split across tags).
-        visible_text = _clean(" ".join(self._visible_parts))
         for pattern, label in DIRECTIVE_PATTERNS:
             for match in pattern.finditer(visible_text):
                 start = max(0, match.start() - 60)
