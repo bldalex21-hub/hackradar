@@ -235,6 +235,13 @@ def to_markdown(result, hidden_findings, meta):
             if model and model not in models:
                 models.append(model)
         lines.append(f"- Model(s) served: {', '.join(models) or 'unknown'}")
+        rejected = [r for r in usage if r.get("rejected")]
+        if rejected:
+            rej_cost = sum(r.get("cost") or 0 for r in rejected)
+            names = ", ".join(sorted({str(r.get("model")) for r in rejected}))
+            lines.append(
+                "- Rejected Kimi answers: %d (%s), cost $%.6f" % (len(rejected), names, rej_cost)
+            )
         prompt_tokens = sum(r.get("prompt_tokens") or 0 for r in usage)
         completion_tokens = sum(r.get("completion_tokens") or 0 for r in usage)
         lines.append(f"- Tokens: {prompt_tokens} prompt + {completion_tokens} completion")
@@ -259,6 +266,7 @@ def to_json(result, hidden_findings, meta):
         "tz": meta.get("tz") or DEFAULT_TZ,
         "hidden_elements_ignored": meta.get("hidden_elements_ignored", 0),
         "usage": meta.get("usage") or [],
+        "rejected_attempts": [r for r in (meta.get("usage") or []) if r.get("rejected")],
         "result": result or {},
         "hidden_findings": hidden_findings or [],
     }

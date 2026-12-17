@@ -31,7 +31,7 @@ python -m hackradar --file tests/fixtures/demo_injection.html --no-llm  # local 
 
 `--tz` defaults to `Europe/Bucharest` (CLI, web form, and report header).
 
-Required for AI extraction: `HACKRADAR_MODEL`, one pinned open-weight Fireworks model ID. Nexus Auto and the other routers (`auto`, `nexus`, `firerouter`) are refused (bLd, Dec 17). Optional:
+Model: HackRadar uses the Nexus router `auto` (open-weight models only on this plan), but **rejects any answer served by Kimi** and retries, up to 3 retries (bLd, Dec 17). Rejected attempts and their cost are listed in the Usage section and in `rejected_attempts` in the JSON. `HACKRADAR_MODEL` may name one pinned open-weight model; the routers `nexus` and `firerouter` are refused. Note: this Nexus plan currently refuses pinned model IDs, so `auto` is the working choice.
 `HACKRADAR_MAX_TOKENS` (default `6000`).
 
 Minimal local web UI (127.0.0.1 only, no external JS/CSS):

@@ -11,25 +11,45 @@ import urllib.error
 import urllib.request
 
 API_URL = "https://api.fireworks.ai/inference/v1/chat/completions"
-# bLd, Dec 17: HackRadar must never use Nexus Auto. Pin one open-weight model.
-# Empty = no pinned model available on this plan; AI extraction refuses to run.
-DEFAULT_MODEL = ""
-ROUTER_MODELS = {"auto", "nexus", "firerouter", "firerouter/auto"}
+# bLd, Dec 17 (updated): use the Nexus router "auto", but reject answers served
+# by Kimi and retry. The other routers (nexus, firerouter) stay blocked.
+DEFAULT_MODEL = "auto"
+ALLOWED_ROUTERS = {"auto"}
+BLOCKED_ROUTERS = {"nexus", "firerouter", "firerouter/auto"}
+REJECT_SERVED_SUBSTRINGS = ("kimi",)
+MAX_KIMI_REJECTIONS = 3  # retries after a rejected Kimi answer
 
 
 def resolve_model():
-    """Return the pinned model ID, or raise if none is set or it is a router."""
+    """Return the requested model: "auto" by default; nexus/firerouter refused."""
     model = (os.environ.get("HACKRADAR_MODEL") or DEFAULT_MODEL).strip()
-    if not model:
+    low = model.lower()
+    if low in BLOCKED_ROUTERS or (low.endswith("/auto") and low not in ALLOWED_ROUTERS):
         raise RuntimeError(
-            "No pinned model: set HACKRADAR_MODEL to one open-weight Fireworks model "
-            "(Nexus Auto is not allowed for HackRadar). Use --no-llm for fetch + hidden scan only."
-        )
-    if model.lower() in ROUTER_MODELS or model.lower().endswith("/auto"):
-        raise RuntimeError(
-            f"Model {model!r} is a router (Nexus Auto); HackRadar must use one pinned open-weight model."
+            f"Model {model!r} is blocked for HackRadar; use the Nexus router 'auto' "
+            "(Kimi answers are rejected and retried) or one pinned open-weight model."
         )
     return model
+
+
+def _served_model(data, headers=None):
+    served = str(data.get("model") or "")
+    if headers is not None:
+        for name in ("x-served-model", "x-model", "x-fireworks-model"):
+            try:
+                value = headers.get(name)
+            except Exception:
+                value = None
+            if value:
+                served = served + " " + str(value)
+    return served.strip()
+
+
+def _is_rejected(served):
+    low = served.lower()
+    return any(part in low for part in REJECT_SERVED_SUBSTRINGS)
+
+
 DEFAULT_MAX_TOKENS = 6000
 TIMEOUT_SECONDS = 180
 RETRIES = 2
@@ -155,18 +175,19 @@ def _parse_content(content):
     return None, error
 
 
-def _record_usage(data, payload):
+def _record_usage(data, payload, served=None, rejected=False):
     """Record token usage / cost / served model for one API response,
     even when the response content later fails to parse."""
     usage = data.get("usage") or {}
-    USAGE.append(
-        {
-            "model": data.get("model") or payload["model"],
+    record = {
+            "model": served or data.get("model") or payload["model"],
             "prompt_tokens": usage.get("prompt_tokens"),
             "completion_tokens": usage.get("completion_tokens"),
             "cost": usage.get("cost"),
-        }
-    )
+    }
+    if rejected:
+        record["rejected"] = "served by Kimi"
+    USAGE.append(record)
 
 
 def chat_json(messages):
@@ -197,7 +218,9 @@ def chat_json(messages):
     body = json.dumps(payload).encode("utf-8")
 
     last_error = None
-    for attempt in range(RETRIES + 1):
+    attempt = 0
+    kimi_rejections = 0
+    while attempt <= RETRIES:
         request = urllib.request.Request(
             API_URL,
             data=body,
@@ -209,16 +232,30 @@ def chat_json(messages):
             method="POST",
         )
         data = None
+        headers = None
         try:
             with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+                headers = getattr(response, "headers", None)
                 data = json.loads(response.read().decode("utf-8"))
         except (urllib.error.URLError, OSError, ValueError) as exc:
             last_error = exc
 
         if data is not None:
+            served = _served_model(data, headers)
+            if _is_rejected(served):
+                # Throw the Kimi answer away, record its cost, and retry.
+                _record_usage(data, payload, served=served, rejected=True)
+                kimi_rejections += 1
+                last_error = ValueError(f"answer served by rejected model {served!r}")
+                if kimi_rejections > MAX_KIMI_REJECTIONS:
+                    raise RuntimeError(
+                        f"Nexus Auto served Kimi {kimi_rejections} times; giving up"
+                    )
+                time.sleep(0.5)
+                continue  # does not count against the parse/network retries
             # Record usage for every response, even ones whose JSON
             # content later fails to parse, so the cost is reported.
-            _record_usage(data, payload)
+            _record_usage(data, payload, served=served)
             try:
                 content = data["choices"][0]["message"]["content"]
             except (KeyError, IndexError, TypeError) as exc:
@@ -234,5 +271,6 @@ def chat_json(messages):
 
         if attempt < RETRIES:
             time.sleep(1.0 * (attempt + 1))
+        attempt += 1
     detail = f": {last_error}" if last_error else ""
     raise RuntimeError(f"LLM request failed after retries{detail}") from last_error

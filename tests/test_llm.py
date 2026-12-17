@@ -189,18 +189,17 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class PinnedModelTests(unittest.TestCase):
-    def test_no_default_auto(self):
+class RouterPolicyTests(unittest.TestCase):
+    def test_default_is_auto(self):
         from hackradar import llm
-        self.assertNotIn(llm.DEFAULT_MODEL.lower(), llm.ROUTER_MODELS)
+        self.assertEqual(llm.DEFAULT_MODEL, "auto")
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("HACKRADAR_MODEL", None)
-            with self.assertRaises(RuntimeError):
-                llm.resolve_model()
+            self.assertEqual(llm.resolve_model(), "auto")
 
-    def test_routers_refused(self):
+    def test_other_routers_refused(self):
         from hackradar import llm
-        for m in ("auto", "nexus", "firerouter", "firerouter/auto", "AUTO"):
+        for m in ("nexus", "firerouter", "firerouter/auto", "NEXUS"):
             with mock.patch.dict(os.environ, {"HACKRADAR_MODEL": m}):
                 with self.assertRaises(RuntimeError):
                     llm.resolve_model()
@@ -209,3 +208,82 @@ class PinnedModelTests(unittest.TestCase):
         from hackradar import llm
         with mock.patch.dict(os.environ, {"HACKRADAR_MODEL": "accounts/fireworks/models/deepseek-v4p1-flash"}):
             self.assertEqual(llm.resolve_model(), "accounts/fireworks/models/deepseek-v4p1-flash")
+
+
+class _FakeResponse:
+    def __init__(self, payload, headers=None):
+        self._body = json.dumps(payload).encode("utf-8")
+        self.headers = headers or {}
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _answer(model, content='{"ok": true}', cost=0.01):
+    return {"model": model, "choices": [{"message": {"content": content}}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5, "cost": cost}}
+
+
+class KimiRejectionTests(unittest.TestCase):
+    def setUp(self):
+        llm.USAGE.clear()
+
+    def _run(self, responses):
+        calls = []
+
+        def fake(request, timeout=None):
+            calls.append(1)
+            return _FakeResponse(*responses[len(calls) - 1])
+
+        env = {"FIREWORKS_API_KEY": "test-key"}
+        with mock.patch.dict(os.environ, env, clear=False), \
+                mock.patch.object(llm.time, "sleep", lambda s: None), \
+                mock.patch("urllib.request.urlopen", side_effect=fake):
+            os.environ.pop("HACKRADAR_MODEL", None)
+            try:
+                return llm.chat_json([{"role": "user", "content": "hi"}]), calls
+            except RuntimeError as exc:
+                return exc, calls
+
+    def test_kimi_rejected_then_other_model_used(self):
+        result, calls = self._run([
+            (_answer("kimi-k3p1-pro-ultrafast", '{"from": "kimi"}', 0.15),),
+            (_answer("deepseek-v4p1-flash-1214-ultrafast"),),
+        ])
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(llm.USAGE[0].get("rejected"), "served by Kimi")
+        self.assertEqual(llm.USAGE[0]["cost"], 0.15)
+        self.assertNotIn("rejected", llm.USAGE[1])
+
+    def test_kimi_in_header_rejected(self):
+        result, calls = self._run([
+            (_answer("auto"), {"x-served-model": "Kimi-K3"}),
+            (_answer("glm-5p3"),),
+        ])
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(llm.USAGE[0].get("rejected"))
+
+    def test_gives_up_after_three_retries(self):
+        kimi = (_answer("kimi-k3p1-pro-ultrafast"),)
+        result, calls = self._run([kimi] * 5)
+        self.assertIsInstance(result, RuntimeError)
+        self.assertEqual(len(calls), 4)  # first answer + 3 retries
+        self.assertEqual(sum(1 for u in llm.USAGE if u.get("rejected")), 4)
+
+    def test_report_lists_rejected_attempts(self):
+        from hackradar import render
+        usage = [{"model": "kimi-k3p1-pro-ultrafast", "prompt_tokens": 1, "completion_tokens": 1,
+                  "cost": 0.15, "rejected": "served by Kimi"},
+                 {"model": "glm-5p3", "prompt_tokens": 1, "completion_tokens": 1, "cost": 0.01}]
+        md = render.to_markdown({}, [], {"usage": usage})
+        self.assertIn("Rejected Kimi answers: 1", md)
+        data = json.loads(render.to_json({}, [], {"usage": usage}))
+        self.assertEqual(len(data["rejected_attempts"]), 1)
