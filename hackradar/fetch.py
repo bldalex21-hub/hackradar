@@ -18,6 +18,11 @@ LINK_KEYWORDS = re.compile(
     re.IGNORECASE,
 )
 
+# Generic platform-wide legal pages: /legal/..., /privacy..., /terms.
+# These are ToS/privacy boilerplate for the whole site, not hackathon rules.
+GENERIC_LEGAL_PATH = re.compile(r"^/(legal(/|$)|privacy|terms(/|$))", re.IGNORECASE)
+TERMS_PATH = re.compile(r"^/terms(/|$)", re.IGNORECASE)
+
 
 def normalize_url(url):
     """Canonical key for de-duplication: no fragment, no trailing slash.
@@ -90,12 +95,30 @@ class _LinkParser(HTMLParser):
             self._text.append(data)
 
 
+def _is_generic_legal_link(link_url, base_url):
+    """True when the link is a site-wide platform legal page.
+
+    Skipped: /legal/..., /privacy..., and /terms (site-wide). A /terms page
+    that lives under the hackathon's own path (e.g. /hackathon/x/terms) is
+    hackathon-specific and kept. /code-of-conduct is not skipped.
+    """
+    parts = urlsplit(link_url)
+    if TERMS_PATH.match(parts.path):
+        base_path = urlsplit(base_url).path
+        prefix = base_path[: base_path.rfind("/") + 1] or "/"
+        if prefix != "/" and parts.path.lower().startswith(prefix.lower()):
+            return False  # /terms under the hackathon path: keep it
+        return True
+    return bool(GENERIC_LEGAL_PATH.match(parts.path))
+
+
 def discover_links(base_url, html):
     """Return up to 6 same-site links (in document order, deduped).
 
     A link qualifies when its URL path or its anchor text matches the
     rules/faq/submit/prize/... keyword list. Fragments and trailing slashes
-    are normalized away.
+    are normalized away. Site-wide legal pages (/legal/..., /privacy...,
+    /terms at the site root) are skipped.
     """
     parser = _LinkParser()
     parser.feed(html)
@@ -115,6 +138,8 @@ def discover_links(base_url, html):
         normalized = normalize_url(absolute)
         if normalized in seen:
             continue
+        if _is_generic_legal_link(absolute, base_url):
+            continue  # platform-wide legal boilerplate, not hackathon rules
         if LINK_KEYWORDS.search(parts.path + " " + text):
             seen.add(normalized)
             out.append(normalized)

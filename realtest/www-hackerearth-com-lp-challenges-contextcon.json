@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-17T07:15:05.004267+00:00",
+  "source_urls": [
+    "https://www.hackerearth.com/lp/challenges/contextcon"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 18,
+  "usage": [
+    {
+      "model": "glm-5p3",
+      "prompt_tokens": 6319,
+      "completion_tokens": 749,
+      "cost": 0.01155852
+    }
+  ],
+  "result": {
+    "name": "ContextCon",
+    "organizer": "Yugabyte (presented via HackerEarth)",
+    "deadlines": [
+      {
+        "label": "Registration opens & build begins",
+        "datetime_original": "Nov 7, 2026",
+        "iso_utc": "2026-11-07T00:00:00+00:00",
+        "source_url": "https://www.hackerearth.com/lp/challenges/contextcon",
+        "local": "2026-11-07 02:00 EET"
+      },
+      {
+        "label": "Submissions due",
+        "datetime_original": "Jan 17, 2027, 11:59 PM PT",
+        "iso_utc": "2027-01-17T23:59:00-08:00",
+        "source_url": "https://www.hackerearth.com/lp/challenges/contextcon",
+        "local": "2027-01-18 09:59 EET"
+      },
+      {
+        "label": "Judging",
+        "datetime_original": "Jan 18–24, 2027",
+        "iso_utc": null,
+        "source_url": "https://www.hackerearth.com/lp/challenges/contextcon",
+        "local": null
+      },
+      {
+        "label": "Winners announced",
+        "datetime_original": "Feb 2027",
+        "iso_utc": null,
+        "source_url": "https://www.hackerearth.com/lp/challenges/contextcon",
+        "local": null
+      }
+    ],
+    "deliverables": [
+      {
+        "item": "Recorded demo",
+        "details": "Link to a video walkthrough of the project",
+        "limits": "Under 5 minutes"
+      },
+      {
+        "item": "GitHub repository",
+        "details": "Public or open-source code with setup instructions",
+        "limits": null
+      },
+      {
+        "item": "Documentation (optional)",
+        "details": "Architecture, how you use Meko, and any token or relevance metrics measured",
+        "limits": "Optional"
+      }
+    ],
+    "eligibility": [
+      "Developers from anywhere in the world",
+      "Aged 18 or older",
+      "Students, professionals and indie builders welcome",
+      "Solo or teams of up to 4 people"
+    ],
+    "judging": [
+      {
+        "criterion": "Use of Meko",
+        "weight": "30%"
+      },
+      {
+        "criterion": "Impact & usefulness",
+        "weight": "25%"
+      },
+      {
+        "criterion": "Technical execution",
+        "weight": "20%"
+      },
+      {
+        "criterion": "Innovation",
+        "weight": "15%"
+      },
+      {
+        "criterion": "Presentation",
+        "weight": "10%"
+      }
+    ],
+    "prizes": [
+      {
+        "place_or_category": "Grand prize",
+        "amount": "4000",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Runner-up",
+        "amount": "2500",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Second runner-up",
+        "amount": "1500",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Best use of shared memory",
+        "amount": "1000",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "People's choice",
+        "amount": "1000",
+        "currency": "USD"
+      }
+    ],
+    "payout": {
+      "method": null,
+      "timing": null,
+      "kyc": null
+    },
+    "disqualifiers": [
+      {
+        "rule": "Must use Meko as the context layer",
+        "quote": "Every project must use Meko as its context layer.",
+        "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
+      },
+      {
+        "rule": "Synthetic data only for medical theme",
+        "quote": "A synthetic patient dataset. No real patient data.",
+        "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
+      }
+    ],
+    "unknowns": [
+      "Final Demo Day date to be announced / TBD",
+      "Payout method, timing and KYC requirements not stated"
+    ]
+  },
+  "hidden_findings": []
+}

@@ -46,6 +46,45 @@ class DiscoverLinksTests(unittest.TestCase):
         links = discover_links("https://example.com/", html)
         self.assertEqual(links, ["https://example.com/enter"])
 
+    def test_skips_generic_platform_legal_pages(self):
+        html = (
+            '<a href="/legal/terms">Terms of Service</a>'
+            '<a href="/legal/privacy">Privacy Policy</a>'
+            '<a href="/privacy">Privacy</a>'
+            '<a href="/privacy-policy">Privacy policy</a>'
+            '<a href="/terms">Terms</a>'
+            '<a href="/terms/">Terms again</a>'
+            '<a href="/rules">Rules</a>'
+            '<a href="/faq">FAQ</a>'
+        )
+        links = discover_links("https://dorahacks.io/hackathon/stellar", html)
+        self.assertEqual(
+            links,
+            [
+                "https://dorahacks.io/rules",
+                "https://dorahacks.io/faq",
+            ],
+        )
+
+    def test_keeps_terms_under_hackathon_path(self):
+        html = (
+            '<a href="/hackathon/stellar/terms">Hackathon terms</a>'
+            '<a href="/terms">Site terms</a>'
+            '<a href="/hackathon/stellar/rules">Rules</a>'
+        )
+        links = discover_links("https://dorahacks.io/hackathon/stellar", html)
+        self.assertIn("https://dorahacks.io/hackathon/stellar/terms", links)
+        self.assertIn("https://dorahacks.io/hackathon/stellar/rules", links)
+        self.assertNotIn("https://dorahacks.io/terms", links)
+
+    def test_keeps_code_of_conduct(self):
+        html = (
+            '<a href="/code-of-conduct">Official code of conduct</a>'
+            '<a href="/legal/code-of-conduct">Legal code</a>'
+        )
+        links = discover_links("https://example.com/", html)
+        self.assertEqual(links, ["https://example.com/code-of-conduct"])
+
     def test_non_http_links_ignored(self):
         html = '<a href="mailto:x@example.com">submit by mail</a><a href="javascript:void(0)">rules</a>'
         self.assertEqual(discover_links("https://example.com/", html), [])

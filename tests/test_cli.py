@@ -76,5 +76,26 @@ class CliTests(unittest.TestCase):
             self.assertIn("Note to AI agents", md)
 
 
+    def test_extraction_failure_warns_at_top_of_markdown(self):
+        with mock.patch(
+            "hackradar.cli.fetcher.fetch_page",
+            return_value=("https://example.com/", "<html><body>Hi</body></html>"),
+        ), mock.patch("hackradar.cli.fetcher.discover_links", return_value=[]), mock.patch(
+            "hackradar.cli.extract",
+            side_effect=RuntimeError(
+                "LLM request failed after retries: Unterminated string "
+                "starting at: line 57 column 9"
+            ),
+        ):
+            report = build_report("https://example.com/")
+        self.assertIn("AI extraction failed:", report["markdown"])
+        self.assertIn("Unterminated string", report["markdown"])
+        self.assertIn("AI extraction failed:", report["meta"]["warning"])
+        self.assertLess(
+            report["markdown"].index("AI extraction failed"),
+            report["markdown"].index("## Deadlines"),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

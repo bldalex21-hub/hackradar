@@ -105,7 +105,7 @@ def build_report(url, tz=DEFAULT_TZ, no_llm=False, max_pages=6, file_path=None):
             result = extract(text_pages, tz)
         except Exception as exc:  # report and still emit the report
             result = _empty_result(pages, url or final_url)
-            warning = f"LLM extraction failed: {exc}"
+            warning = f"AI extraction failed: {exc}"
             print(f"warning: {warning}", file=sys.stderr)
     usage = [dict(record) for record in llm.USAGE[usage_start:]]
 

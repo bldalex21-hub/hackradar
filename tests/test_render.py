@@ -190,6 +190,19 @@ class MarkdownTests(unittest.TestCase):
         self.assertIn("none found", md)
         self.assertIn("No LLM usage recorded", md)
 
+    def test_warning_line_at_top(self):
+        meta = copy.deepcopy(META)
+        meta["warning"] = (
+            "AI extraction failed: Unterminated string starting at: "
+            "line 57 column 9"
+        )
+        md = to_markdown(copy.deepcopy(RESULT), [], meta)
+        self.assertIn("AI extraction failed: Unterminated string", md)
+        # The warning must appear near the top, before any section content.
+        self.assertLess(md.index("AI extraction failed"), md.index("## Deadlines"))
+        self.assertLess(md.index("AI extraction failed"), md.index("**Source:**"))
+        self.assertLess(md.index("AI extraction failed"), md.index("**Organizer:**"))
+
 
 class JsonTests(unittest.TestCase):
     def test_roundtrip(self):

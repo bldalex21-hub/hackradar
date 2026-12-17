@@ -176,6 +176,91 @@ def _convert_deadlines(result, tz):
         deadline["local"] = _to_local(dt, tz)
 
 
+# Deterministic fallback: "event timeline (UTC)" sections with slash or dash
+# dates like "Pre-registration 2026/12/10 16:00".
+TIMELINE_UTC_MARKER = re.compile(r"timeline\s*\(\s*utc\s*\)", re.IGNORECASE)
+TIMELINE_DATE = re.compile(
+    r"\b(\d{4})[/-](\d{1,2})[/-](\d{1,2})\s+(\d{1,2}):(\d{2})\b"
+)
+TIMELINE_WINDOW = 2000  # chars after the "timeline (UTC)" marker to scan
+TIMELINE_LABEL_MAX = 80
+
+
+def _scan_utc_timelines(pages):
+    """Scan page texts for UTC timeline entries ("label" + "YYYY/MM/DD HH:MM").
+
+    A page qualifies when it has a marker like "event timeline (UTC)". Each
+    date on a line is paired with its label: the text before it on the same
+    line, or the previous line when the date stands alone. Returns deadline
+    dicts marked with "added_by": "timeline_scan".
+    """
+    found = []
+    for page in pages or []:
+        text = page.get("text") or ""
+        url = page.get("url", "")
+        for marker in TIMELINE_UTC_MARKER.finditer(text):
+            window = text[marker.start() : marker.start() + TIMELINE_WINDOW]
+            prev_label = None
+            for line in window.split("\n"):
+                date_match = TIMELINE_DATE.search(line)
+                if date_match is None:
+                    candidate = line.strip().rstrip(":-").strip()
+                    if (
+                        candidate
+                        and len(candidate) <= TIMELINE_LABEL_MAX
+                        and "timeline" not in candidate.lower()
+                    ):
+                        prev_label = candidate
+                    continue
+                label = line[: date_match.start()].strip().rstrip(":-").strip()
+                if not label:
+                    label = prev_label
+                try:
+                    dt = datetime(
+                        int(date_match.group(1)),
+                        int(date_match.group(2)),
+                        int(date_match.group(3)),
+                        int(date_match.group(4)),
+                        int(date_match.group(5)),
+                        tzinfo=timezone.utc,
+                    )
+                except ValueError:
+                    continue  # impossible date, e.g. month 13
+                found.append(
+                    {
+                        "label": label or "Deadline",
+                        "datetime_original": date_match.group(0),
+                        "iso_utc": dt.isoformat(),
+                        "source_url": url,
+                        "added_by": "timeline_scan",
+                    }
+                )
+                prev_label = None
+    return found
+
+
+def _add_timeline_deadlines(result, pages, tz):
+    """Add UTC-timeline deadlines the model missed (deterministic scan).
+
+    An entry is added only when no deadline already in the result has the
+    same UTC instant. Added entries get a local time string computed with
+    zoneinfo, like the others.
+    """
+    existing = set()
+    for deadline in result["deadlines"]:
+        if isinstance(deadline, dict):
+            dt = _parse_iso(deadline.get("iso_utc"))
+            if dt is not None:
+                existing.add(dt)
+    for entry in _scan_utc_timelines(pages):
+        dt = _parse_iso(entry["iso_utc"])
+        if dt is None or dt in existing:
+            continue
+        existing.add(dt)
+        entry["local"] = _to_local(dt, tz)
+        result["deadlines"].append(entry)
+
+
 def extract(pages, tz):
     """Extract structured rules from pages: list of {url, text}.
 
@@ -187,4 +272,5 @@ def extract(pages, tz):
     raw = chat_json(messages)
     result = _normalize(raw)
     _convert_deadlines(result, tz)
+    _add_timeline_deadlines(result, ordered, tz)
     return result

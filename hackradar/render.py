@@ -100,6 +100,9 @@ def to_markdown(result, hidden_findings, meta):
     lines = []
     lines.append(f"# HackRadar: {result.get('name') or 'Hackathon'}")
     lines.append("")
+    if meta.get("warning"):
+        lines.append(f"> ⚠️ {meta['warning']}")
+        lines.append("")
     if result.get("organizer"):
         lines.append(f"- **Organizer:** {result['organizer']}")
     for url in _unique_urls(meta.get("source_urls")):
@@ -108,8 +111,6 @@ def to_markdown(result, hidden_findings, meta):
     if generated:
         gen = _format_generated(generated, tz)
         lines.append(f"- **Generated:** {gen} (user timezone: {tz})")
-    if meta.get("warning"):
-        lines.append(f"> ⚠️ {meta['warning']}")
 
     # Deadlines ------------------------------------------------------------
     lines.append("")

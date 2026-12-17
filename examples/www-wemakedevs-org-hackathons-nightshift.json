@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-12-17T07:20:42.892681+00:00",
+  "source_urls": [
+    "https://www.wemakedevs.org/hackathons/nightshift",
+    "https://www.wemakedevs.org/hackathons/nightshift/rules"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 160,
+  "usage": [
+    {
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "prompt_tokens": 5942,
+      "completion_tokens": 2942,
+      "cost": 0.00664125
+    }
+  ],
+  "result": {
+    "name": "Night Shift: Build AI agents that work while you sleep",
+    "organizer": "WeMakeDevs (sponsored by Sonar and Future AGI)",
+    "deadlines": [
+      {
+        "label": "Hacking starts",
+        "datetime_original": "Thu, Dec 17, 12:01 AM IST",
+        "iso_utc": "2026-12-17T00:01:00+05:30",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift",
+        "local": "2026-12-16 20:31 EET"
+      },
+      {
+        "label": "Submissions close",
+        "datetime_original": "Wed, Dec 23, 11:59 PM IST",
+        "iso_utc": "2026-12-23T23:59:00+05:30",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift",
+        "local": "2026-12-23 20:29 EET"
+      },
+      {
+        "label": "Star Omega on GitHub to enter HomeView draw (before submissions close)",
+        "datetime_original": "before submissions close",
+        "iso_utc": "2026-12-23T23:59:00+05:30",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift",
+        "local": "2026-12-23 20:29 EET"
+      },
+      {
+        "label": "X and LinkedIn posts must be up (before submissions close)",
+        "datetime_original": "before submissions close",
+        "iso_utc": "2026-12-23T23:59:00+05:30",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift",
+        "local": "2026-12-23 20:29 EET"
+      }
+    ],
+    "deliverables": [
+      {
+        "item": "Public GitHub repo",
+        "details": "Project started during the hackathon, with an open-source license, README explaining what the agents do and how to run them, and no secrets committed.",
+        "limits": "Must be public; created during hackathon"
+      },
+      {
+        "item": "SonarQube Cloud project link",
+        "details": "Repo imported to SonarQube Cloud with the quality gate passing on the main branch.",
+        "limits": "Quality gate must pass on main branch"
+      },
+      {
+        "item": "Run log",
+        "details": "Timestamped log in a runs/ folder showing agents worked unattended.",
+        "limits": "At least 6 hours during the hackathon"
+      },
+      {
+        "item": "Demo video",
+        "details": "Shows Tirion building the project with SonarQube checks, agents at work, and the pull-the-plug test.",
+        "limits": "3 minutes or less"
+      },
+      {
+        "item": "Feedback form",
+        "details": "Short feedback on Tirion and Omega: what worked, what broke, what's missing.",
+        "limits": "Required at submission"
+      },
+      {
+        "item": "X and LinkedIn post links",
+        "details": "Posts sharing the project, naming the Night Shift hackathon and tagging Sonar, Future AGI and WeMakeDevs.",
+        "limits": "Only for the social media bonus; must be posted before submissions close"
+      }
+    ],
+    "eligibility": [
+      "Open to everyone, from anywhere in the world",
+      "Solo or teams of up to 4",
+      "Each person can be on one team",
+      "Every team member must register with a WeMakeDevs account",
+      "Built for platform engineers, SREs and developers, but no particular job title required"
+    ],
+    "judging": [
+      {
+        "criterion": "How well you used Tirion and SonarQube (judged by Sonar)",
+        "weight": "25%"
+      },
+      {
+        "criterion": "How well you used Omega (judged by Future AGI)",
+        "weight": "25%"
+      },
+      {
+        "criterion": "How well the two tools work together (judged by Sonar and Future AGI)",
+        "weight": "20%"
+      },
+      {
+        "criterion": "Would a real team leave this running? (judged by WeMakeDevs)",
+        "weight": "20%"
+      },
+      {
+        "criterion": "Demo video (judged by WeMakeDevs)",
+        "weight": "10%"
+      },
+      {
+        "criterion": "Best Morning Report bonus (judged separately by WeMakeDevs)",
+        "weight": null
+      },
+      {
+        "criterion": "Best social media post (picked by WeMakeDevs)",
+        "weight": null
+      }
+    ],
+    "prizes": [
+      {
+        "place_or_category": "Best use of both tools",
+        "amount": "1500",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Best use of Tirion",
+        "amount": "1000",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Best use of Omega",
+        "amount": "1000",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Bonus: Best Morning Report",
+        "amount": null,
+        "currency": null
+      },
+      {
+        "place_or_category": "Bonus: Best social media post",
+        "amount": null,
+        "currency": null
+      },
+      {
+        "place_or_category": "Bonus draw: star Omega on GitHub (Apple HomeView)",
+        "amount": null,
+        "currency": null
+      }
+    ],
+    "payout": {
+      "method": "Cash; prizes are shared within the team, and if a prize can't be shipped to your country you get the cash value instead",
+      "timing": null,
+      "kyc": null
+    },
+    "disqualifiers": [
+      {
+        "rule": "Must build with Tirion and run agents on Omega; using only one tool cannot win",
+        "quote": "Your project must be built with Tirion and your agents must run on Omega.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "Repo must be public, open-source licensed, have a README and no committed secrets",
+        "quote": "Your repo must be public, with an open-source license, a README and no secrets committed.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "Cannot change or weaken the event's SonarQube quality gate",
+        "quote": "Your main branch must pass the event's SonarQube quality gate, and you can't change or weaken that gate.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "Agents must run unattended at least 6 hours with a log",
+        "quote": "Your agents must run unattended for at least 6 hours during the hackathon, with a log to show it.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "Demo video must be 3 minutes or less and show Tirion, agents running and pull-the-plug test; feedback form required",
+        "quote": "Your demo video must be 3 minutes or less and show Tirion, the agents running and the pull-the-plug test.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "No employer's code, data or secrets",
+        "quote": "Don't use your employer's code, data or secrets.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "Faked logs, staged demos or recycled projects mean disqualification",
+        "quote": "Faked logs, staged demos or recycled projects mean disqualification.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "Code, agents and SonarQube project must be created during the hackathon",
+        "quote": "You can plan beforehand, but your code, agents and SonarQube project must be created during the hackathon.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "Solo or teams of up to 4; each person on one team only",
+        "quote": "Open to everyone. Solo or teams of up to 4, and each person can be on one team.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      },
+      {
+        "rule": "Every team member must register",
+        "quote": "Every member of your team has to register.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift"
+      },
+      {
+        "rule": "Tirion must be the main build tool; other AI tools must be listed in README",
+        "quote": "Yes, but Tirion has to be the main tool you build with. List any other tools you used in your README.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift"
+      },
+      {
+        "rule": "Social media bonus requires posts on both X and LinkedIn tagging Sonar, Future AGI and WeMakeDevs before submissions close",
+        "quote": "Share what you built on both X and LinkedIn, say it's for the Night Shift hackathon, and tag Sonar, Future AGI and WeMakeDevs in both posts.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift"
+      },
+      {
+        "rule": "Code of Conduct applies throughout",
+        "quote": "The Code of Conduct applies throughout.",
+        "source_url": "https://www.wemakedevs.org/hackathons/nightshift/rules"
+      }
+    ],
+    "unknowns": []
+  },
+  "hidden_findings": []
+}

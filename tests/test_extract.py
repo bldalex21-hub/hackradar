@@ -104,5 +104,111 @@ class ExtractTests(unittest.TestCase):
         self.assertGreaterEqual(sent, 50000)
 
 
+class TimelineScanTests(unittest.TestCase):
+    """Deterministic fallback: UTC timeline entries the model missed."""
+
+    def _extract(self, pages, model_result, tz="Europe/Bucharest"):
+        with mock.patch(
+            "hackradar.extract.chat_json", return_value=model_result
+        ):
+            return extract(pages, tz)
+
+    def test_utc_timeline_deadlines_added(self):
+        pages = [
+            {
+                "url": "https://dorahacks.io/hackathon/stellar",
+                "text": (
+                    "Stellar hackathon\n"
+                    "Event timeline (UTC)\n"
+                    "Pre-registration 2026/12/10 16:00\n"
+                    "Submission 2026/12/14 16:00\n"
+                    "Deadline 2026/12/29 20:00\n"
+                ),
+            }
+        ]
+        result = self._extract(pages, {"name": "Stellar", "deadlines": []})
+        added = [d for d in result["deadlines"] if d.get("added_by") == "timeline_scan"]
+        self.assertEqual(len(added), 3)
+        by_label = {d["label"]: d for d in added}
+        self.assertEqual(
+            by_label["Deadline"]["iso_utc"], "2026-12-29T20:00:00+00:00"
+        )
+        self.assertEqual(by_label["Deadline"]["local"], "2026-12-29 22:00 EET")
+        self.assertEqual(
+            by_label["Deadline"]["datetime_original"], "2026/12/29 20:00"
+        )
+        self.assertEqual(
+            by_label["Deadline"]["source_url"],
+            "https://dorahacks.io/hackathon/stellar",
+        )
+
+    def test_label_on_previous_line_and_dash_dates(self):
+        pages = [
+            {
+                "url": "https://example.com/h",
+                "text": (
+                    "Timeline (UTC)\n"
+                    "Kickoff\n"
+                    "2026-12-01 10:00\n"
+                    "Final submission\n"
+                    "2026-12-20 23:59\n"
+                ),
+            }
+        ]
+        result = self._extract(pages, {"deadlines": []})
+        added = {d["label"]: d for d in result["deadlines"]}
+        self.assertEqual(
+            added["Kickoff"]["iso_utc"], "2026-12-01T10:00:00+00:00"
+        )
+        self.assertEqual(
+            added["Final submission"]["iso_utc"], "2026-12-20T23:59:00+00:00"
+        )
+        self.assertEqual(added["Kickoff"]["datetime_original"], "2026-12-01 10:00")
+
+    def test_no_duplicate_when_model_already_found_it(self):
+        pages = [
+            {
+                "url": "https://example.com/h",
+                "text": "Event timeline (UTC)\nDeadline 2026/12/29 20:00\n",
+            }
+        ]
+        model_result = {
+            "deadlines": [
+                {
+                    "label": "Deadline",
+                    "datetime_original": "2026/12/29 20:00",
+                    "iso_utc": "2026-12-29T20:00:00Z",
+                    "source_url": "https://example.com/h",
+                }
+            ]
+        }
+        result = self._extract(pages, model_result)
+        self.assertEqual(len(result["deadlines"]), 1)
+        self.assertNotIn("added_by", result["deadlines"][0])
+
+    def test_no_scan_without_utc_marker(self):
+        pages = [
+            {
+                "url": "https://example.com/h",
+                "text": "Deadline 2026/12/29 20:00\n",
+            }
+        ]
+        result = self._extract(pages, {"deadlines": []})
+        self.assertEqual(result["deadlines"], [])
+
+    def test_scan_checks_all_pages(self):
+        pages = [
+            {"url": "https://example.com/", "text": "Main page, no timeline."},
+            {
+                "url": "https://example.com/rules",
+                "text": "Event timeline (UTC)\nSubmission 2026/12/14 16:00\n",
+            },
+        ]
+        result = self._extract(pages, {"deadlines": []})
+        added = [d for d in result["deadlines"] if d.get("added_by")]
+        self.assertEqual(len(added), 1)
+        self.assertEqual(added[0]["source_url"], "https://example.com/rules")
+
+
 if __name__ == "__main__":
     unittest.main()

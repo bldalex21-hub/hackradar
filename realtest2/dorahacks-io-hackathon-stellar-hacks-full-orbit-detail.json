@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-12-17T07:20:43.602114+00:00",
+  "source_urls": [
+    "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+    "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 4,
+  "usage": [
+    {
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "prompt_tokens": 4695,
+      "completion_tokens": 3231,
+      "cost": 0.0064417499999999996
+    }
+  ],
+  "result": {
+    "name": "Stellar Hacks: Full Orbit",
+    "organizer": "Stellar Hacks team (Organizer), on behalf of sponsor Stellar Development Foundation (SDF); hosted on DoraHacks",
+    "deadlines": [
+      {
+        "label": "Pre-registration",
+        "datetime_original": "2026/12/10 16:00",
+        "iso_utc": "2026-12-10T16:00:00+00:00",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+        "local": "2026-12-10 18:00 EET"
+      },
+      {
+        "label": "Submissions open",
+        "datetime_original": "2026/12/14 16:00",
+        "iso_utc": "2026-12-14T16:00:00+00:00",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+        "local": "2026-12-14 18:00 EET"
+      },
+      {
+        "label": "Submission deadline",
+        "datetime_original": "2026/12/29 20:00",
+        "iso_utc": "2026-12-29T20:00:00+00:00",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+        "local": "2026-12-29 22:00 EET"
+      },
+      {
+        "label": "Submissions Open (Key Dates)",
+        "datetime_original": "December 14, 2026",
+        "iso_utc": "2026-12-14T16:00:00+00:00",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+        "local": "2026-12-14 18:00 EET"
+      },
+      {
+        "label": "Submission Deadline (Key Dates)",
+        "datetime_original": "December 29, 2026",
+        "iso_utc": "2026-12-29T20:00:00+00:00",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+        "local": "2026-12-29 22:00 EET"
+      }
+    ],
+    "deliverables": [
+      {
+        "item": "Open-source repository",
+        "details": "Public GitHub, GitLab or Bitbucket repo with full source code and a clear README: what it does, who it is for, how to run it; state anything unfinished or mocked.",
+        "limits": "Public repo link required"
+      },
+      {
+        "item": "Something that runs on Stellar",
+        "details": "Testnet or mainnet, your choice; include contract IDs or a few transaction hashes so judges can verify it.",
+        "limits": null
+      },
+      {
+        "item": "Clear run instructions",
+        "details": "Setup steps, environment variables (no secrets) and the one command that starts the demo in a \"How to run\" README section or an AGENTS.md file; a live link works too.",
+        "limits": "No secrets in env vars"
+      },
+      {
+        "item": "Demo video",
+        "details": "Optional.",
+        "limits": "Optional"
+      }
+    ],
+    "eligibility": [
+      "At least 18 years old and of legal age of majority where you live (at entry and at prize payment)",
+      "Not a citizen of, located in, or ordinarily resident in Cuba, Iran, North Korea, Syria, Russian-controlled regions of Ukraine, or other comprehensively U.S.-sanctioned regions",
+      "Not named on (or owned/controlled by anyone on) the U.S. SDN list or other U.S., UN, EU or UK sanctions/restricted-party lists",
+      "Does not live where receiving or holding cryptocurrency is illegal or requires a license you don't have",
+      "Not an SDF employee, Stellar Hacks team member, judge, or immediate family/household member of any of them",
+      "Participation does not break any agreement with an employer or anyone else",
+      "Enter solo or as a team; every team member must agree to the Rules",
+      "Organizer may request information to confirm eligibility at any time"
+    ],
+    "judging": [
+      {
+        "criterion": "Working product — does it build, run and do what the README says",
+        "weight": "30%"
+      },
+      {
+        "criterion": "Innovation — new for Stellar or a real twist on a known idea",
+        "weight": "25%"
+      },
+      {
+        "criterion": "Market fit — who it is for and would they use it",
+        "weight": "25%"
+      },
+      {
+        "criterion": "Code quality — would another developer trust it and build on it",
+        "weight": "20%"
+      }
+    ],
+    "prizes": [
+      {
+        "place_or_category": "First place",
+        "amount": "3000",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Second place",
+        "amount": "2000",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Third place",
+        "amount": "1250",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Fourth place",
+        "amount": "1000",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Fifth place",
+        "amount": "750",
+        "currency": "USD"
+      },
+      {
+        "place_or_category": "Sixth–tenth place (each)",
+        "amount": "400",
+        "currency": "USD"
+      }
+    ],
+    "payout": {
+      "method": "Paid in XLM to a Stellar account the verified payee controls (USD value converted at a public market rate on the day sent); exchange deposit addresses need the correct memo; a small test payment may be sent first",
+      "timing": "As soon as possible after winners are announced and verification/tax forms are complete, usually within a few days and normally within 30 days",
+      "kyc": "Payee must pass identity verification via Didit (government photo ID, live selfie matched to ID, sanctions/PEP/watchlist screening, possible device and location checks), confirm team eligibility, provide Stellar address and tax forms (W-9 or W-8BEN); steps must be completed within 14 days of notice or prize is forfeited"
+    },
+    "disqualifiers": [
+      {
+        "rule": "Late submissions are not accepted",
+        "quote": "Late submissions are not accepted.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Only work done during the submission period is scored; repo as of deadline is judged",
+        "quote": "Only work done during the submission period is scored.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Must be original work or properly licensed third-party code; no infringement, malware, exposed secrets or illegal/harmful purpose",
+        "quote": "Your submission must be your own original work, or use third-party code, assets and services you have the right to use under their licenses.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Each project can win only one prize",
+        "quote": "Each project can win only one prize.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Attempting to manipulate judging disqualifies the project",
+        "quote": "Any attempt to manipulate the judging disqualifies the project.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Hidden/misleading content, fake or borrowed on-chain evidence, or using several accounts",
+        "quote": "This includes hidden or misleading content meant to influence how a submission is evaluated, fake or borrowed on-chain evidence, and using several accounts.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Unverifiable claims count as not done",
+        "quote": "Claims the judges can't confirm count as not done.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Identity verification required before payment",
+        "quote": "The payee must pass identity verification through Didit, the Hackathon's verification provider.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Verification steps must be completed within 14 days of notice or prize is forfeited",
+        "quote": "Steps 3 to 5 must be completed within 14 days of notice.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Age and residency/sanctions restrictions on entrants",
+        "quote": "You are at least 18 years old and have reached the age of majority where you live.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "SDF employees, Stellar Hacks team, judges and their immediate family/household may not enter",
+        "quote": "You are not an employee of SDF, a member of the Stellar Hacks team, a judge of the Hackathon, or an immediate family or household member of any of them.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "Must follow DoraHacks Code of Conduct; disqualification for harassment, plagiarism, misrepresentation, fraud or harmful conduct",
+        "quote": "Participants must follow the DoraHacks Code of Conduct and treat other participants, judges and the team with respect in every Hackathon channel.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "rule": "No purchase or payment required to enter",
+        "quote": "NO PURCHASE OR PAYMENT IS NECESSARY TO ENTER OR WIN.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      }
+    ],
+    "unknowns": []
+  },
+  "hidden_findings": []
+}

@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-17T07:15:15.508127+00:00",
+  "source_urls": [
+    "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+    "https://starfieldlabs.ai/partners/become-a-partner",
+    "https://starfieldlabs.ai/faq",
+    "https://starfieldlabs.ai/hackathon-rules",
+    "https://starfieldlabs.ai/terms"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 312,
+  "usage": [],
+  "result": {
+    "name": "Hackathon (starfieldlabs.ai)",
+    "organizer": null,
+    "deadlines": [],
+    "deliverables": [],
+    "eligibility": [],
+    "judging": [],
+    "prizes": [],
+    "payout": {
+      "method": null,
+      "timing": null,
+      "kyc": null
+    },
+    "disqualifiers": [],
+    "unknowns": []
+  },
+  "hidden_findings": []
+}

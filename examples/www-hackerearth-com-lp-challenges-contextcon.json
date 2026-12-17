@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:33:34.224234+00:00",
+  "generated_at": "2026-12-17T07:20:41.777070+00:00",
   "source_urls": [
     "https://www.hackerearth.com/lp/challenges/contextcon"
   ],
@@ -8,14 +8,14 @@
   "usage": [
     {
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "prompt_tokens": 6448,
-      "completion_tokens": 1696,
-      "cost": 0.00481206
+      "prompt_tokens": 6449,
+      "completion_tokens": 2035,
+      "cost": 0.0053054999999999995
     }
   ],
   "result": {
     "name": "ContextCon",
-    "organizer": "Yugabyte (presenting sponsor); run on HackerEarth",
+    "organizer": "Yugabyte",
     "deadlines": [
       {
         "label": "Registration opens & build begins",
@@ -56,24 +56,24 @@
     "deliverables": [
       {
         "item": "Recorded demo",
-        "details": "A link to a video walkthrough of your project.",
-        "limits": "Under 5 minutes"
+        "details": "Link to a video walkthrough of the project",
+        "limits": "under 5 minutes"
       },
       {
         "item": "GitHub repository",
-        "details": "Public or open-source code with setup instructions.",
-        "limits": null
+        "details": "Public or open-source code with setup instructions",
+        "limits": "public/open-source"
       },
       {
-        "item": "Documentation (optional)",
-        "details": "Architecture, how you use Meko, and any token or relevance metrics you measured.",
-        "limits": "Optional"
+        "item": "Documentation",
+        "details": "Architecture, how Meko is used, token or relevance metrics measured",
+        "limits": "optional"
       }
     ],
     "eligibility": [
       "Developers from anywhere in the world, aged 18 or older",
       "Students, professionals and indie builders are all welcome",
-      "Build solo or in a team of up to four people",
+      "Solo builders or teams of 1–4",
       "Every project must use Meko as its context layer",
       "Fully virtual; build and submit from anywhere"
     ],
@@ -102,27 +102,27 @@
     "prizes": [
       {
         "place_or_category": "Grand prize",
-        "amount": "$4,000",
+        "amount": "4000",
         "currency": "USD"
       },
       {
-        "place_or_category": "Runner-up",
-        "amount": "$2,500",
+        "place_or_category": "Runner-up (2nd place)",
+        "amount": "2500",
         "currency": "USD"
       },
       {
-        "place_or_category": "Second runner-up",
-        "amount": "$1,500",
+        "place_or_category": "Second runner-up (3rd place)",
+        "amount": "1500",
         "currency": "USD"
       },
       {
         "place_or_category": "Best use of shared memory",
-        "amount": "$1,000",
+        "amount": "1000",
         "currency": "USD"
       },
       {
         "place_or_category": "People's choice",
-        "amount": "$1,000",
+        "amount": "1000",
         "currency": "USD"
       }
     ],
@@ -133,12 +133,12 @@
     },
     "disqualifiers": [
       {
-        "rule": "Project must use Meko as its context layer",
-        "quote": "Yes. Every project must use Meko as its context layer.",
+        "rule": "Must use Meko as the context layer",
+        "quote": "Every project must use Meko as its context layer.",
         "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
       },
       {
-        "rule": "Participants must be 18 or older",
+        "rule": "Must be 18 or older",
         "quote": "Developers from anywhere in the world, aged 18 or older.",
         "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
       },
@@ -148,30 +148,30 @@
         "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
       },
       {
-        "rule": "Registration requires personal/professional profiles",
-        "quote": "Name, email, company, LinkedIn profile and GitHub profile.",
+        "rule": "Demo video must be under 5 minutes",
+        "quote": "A link to a video walkthrough of your project, under 5 minutes.",
         "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
       },
       {
-        "rule": "Pick a single theme",
-        "quote": "Pick one theme and give your agents the power of relevant context.",
+        "rule": "No real patient data in medical challenge",
+        "quote": "A synthetic patient dataset. No real patient data.",
         "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
       },
       {
-        "rule": "Medical theme: synthetic data only, not for clinical use",
-        "quote": "Synthetic data only, for example from open synthetic-patient generators. Not for clinical use.",
-        "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
-      },
-      {
-        "rule": "Financial planning theme: synthetic data only, not financial advice",
+        "rule": "Synthetic data only in financial planning challenge",
         "quote": "For education and demonstration only. Not financial advice. Synthetic data only.",
+        "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
+      },
+      {
+        "rule": "Registration requires name, email, company, LinkedIn and GitHub profiles",
+        "quote": "Name, email, company, LinkedIn profile and GitHub profile.",
         "source_url": "https://www.hackerearth.com/lp/challenges/contextcon"
       }
     ],
     "unknowns": [
       "Final Demo Day date (TBD)",
-      "Payout method, timing and any winner verification/KYC not stated",
-      "Winners announcement date given only as Feb 2027"
+      "Winners announcement date within Feb 2027",
+      "Payout method, timing and verification requirements not stated"
     ]
   },
   "hidden_findings": []

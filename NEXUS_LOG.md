@@ -37,3 +37,15 @@ The expensive Kimi call ($0.25) led to the max_tokens cap and the "concise value
 
 ## Favorite Nexus feature
 Nexus Auto routing plus one-command setup: `nexus opencode` connected OpenCode to Fireworks without hand-editing config, and Auto picked a different open model per turn (DeepSeek V4.1 Flash, GLM 5.3, Kimi K3.1 Pro). Example: the first build session (spec to 8 modules and 32 passing tests) took about 7 minutes, and each fix round took under a minute.
+
+## Real test on 5 hackathons (2026-12-17, 09:15-09:25 EET)
+Full LLM mode via run-hackradar.sh (Nexus Auto, open-weight models).
+
+| Run | Dark Factory | Night Shift | Stellar | ContextCon | Fireworks |
+|---|---|---|---|---|---|
+| 1 (09:15) | JSON parse failed, empty report (cost not recorded) | $0.0065 | $0.1497 (Kimi, deadlines missed) | $0.0116 | $0.0103 |
+| 2 (09:21, after fix 4) | $0.1563 (Kimi, deadlines empty) | $0.0066 | $0.0064 (deadline found) | $0.0053 | $0.0059 |
+| 3 (09:23, DF only) | $0.0075 (DeepSeek, deadlines correct) | | | | |
+
+Fix round 4 by OpenCode via Nexus Auto (hackradar-fix4): $0.44 estimate. Retries/repairs invalid model JSON, records cost of failed parses, warning at top of report; skips site-wide legal pages; deterministic scan of "timeline (UTC)" dates.
+Finding: Nexus Auto sometimes routes to Kimi K3.1 Pro, which is ~25x more expensive per run and less reliable here (empty deadlines, invalid JSON).

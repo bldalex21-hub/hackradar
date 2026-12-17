@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-12-17T07:15:12.839795+00:00",
+  "source_urls": [
+    "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+    "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules",
+    "https://dorahacks.io/legal/terms"
+  ],
+  "tz": "Europe/Bucharest",
+  "hidden_elements_ignored": 6,
+  "usage": [
+    {
+      "model": "kimi-k3p1-pro-ultrafast",
+      "prompt_tokens": 8587,
+      "completion_tokens": 4272,
+      "cost": 0.149735
+    }
+  ],
+  "result": {
+    "name": "Stellar Hacks: Full Orbit",
+    "organizer": "Stellar Hacks team, on behalf of Stellar Development Foundation",
+    "deadlines": [],
+    "deliverables": [
+      {
+        "details": "Register on DoraHacks and submit the project as a BUIDL before the deadline.",
+        "item": "DoraHacks submission",
+        "limits": "Repository as it stands at the deadline is judged."
+      },
+      {
+        "details": "Full source code and a clear README explaining what it does, who it is for and how to run it; disclose unfinished or mocked parts.",
+        "item": "Open-source repository",
+        "limits": "Public GitHub, GitLab or Bitbucket repository."
+      },
+      {
+        "details": "A working project on Stellar testnet or mainnet, with contract IDs or transaction hashes so judges can verify it.",
+        "item": "Stellar deployment evidence",
+        "limits": "Testnet or mainnet."
+      },
+      {
+        "details": "Setup steps, environment variables and one demo-start command in a README \"How to run\" section or AGENTS.md; a live link also works.",
+        "item": "Run instructions or live link",
+        "limits": "Do not include secrets."
+      },
+      {
+        "details": "Optional demo video.",
+        "item": "Demo video",
+        "limits": null
+      }
+    ],
+    "eligibility": [
+      "Solo or team entry; eligibility must hold both at entry and when a prize is paid.",
+      "At least 18 years old and of legal majority where the entrant lives.",
+      "Not a citizen of, located in, or ordinarily resident in Cuba, Iran, North Korea, Syria, Russian-controlled regions of Ukraine, or other comprehensively U.S.-sanctioned countries or regions.",
+      "Not named on, or owned or controlled by anyone named on, applicable U.S., UN, EU or UK sanctions or restricted-party lists.",
+      "Must not live where receiving or holding cryptocurrency is illegal or requires a license the entrant lacks.",
+      "Not an SDF employee, Stellar Hacks team member, judge, or an immediate family or household member of any of them.",
+      "Participation must not breach any employment or other agreement."
+    ],
+    "judging": [
+      {
+        "criterion": "Working product",
+        "weight": "30 points"
+      },
+      {
+        "criterion": "Innovation",
+        "weight": "25 points"
+      },
+      {
+        "criterion": "Market fit",
+        "weight": "25 points"
+      },
+      {
+        "criterion": "Code quality",
+        "weight": "20 points"
+      }
+    ],
+    "prizes": [
+      {
+        "amount": 3000,
+        "currency": "USD",
+        "place_or_category": "First place"
+      },
+      {
+        "amount": 2000,
+        "currency": "USD",
+        "place_or_category": "Second place"
+      },
+      {
+        "amount": 1250,
+        "currency": "USD",
+        "place_or_category": "Third place"
+      },
+      {
+        "amount": 1000,
+        "currency": "USD",
+        "place_or_category": "Fourth place"
+      },
+      {
+        "amount": 750,
+        "currency": "USD",
+        "place_or_category": "Fifth place"
+      },
+      {
+        "amount": 400,
+        "currency": "USD",
+        "place_or_category": "Sixth–tenth place, each"
+      }
+    ],
+    "payout": {
+      "method": "Paid per project in XLM to one verified payee's Stellar account; USD value converted at a public market rate on the sending day.",
+      "timing": "As soon as possible after winner announcement, verification and tax forms; usually within a few days and normally within 30 days.",
+      "kyc": "Didit verification with government photo ID, live selfie and sanctions/PEP/watchlist screening; possible device/location checks; Stellar address, requested tax forms and confirmations required within 14 days of notice."
+    },
+    "disqualifiers": [
+      {
+        "quote": "Late submissions are not accepted.",
+        "rule": "Late submissions are not accepted.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "quote": "Only work done during the submission period is scored.",
+        "rule": "Only work completed during the submission period is scored.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "quote": "Your submission must be your own original work, or use third-party code, assets and services you have the right to use under their licenses.",
+        "rule": "Submission must be original or use properly licensed third-party code, assets and services.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "quote": "It must not infringe anyone's rights, contain malware, expose secrets or private keys, or be built to break the law or harm users.",
+        "rule": "No infringement, malware, exposed secrets or private keys, or illegal or harmful purposes.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "quote": "Any attempt to manipulate the judging disqualifies the project.",
+        "rule": "Judging manipulation is prohibited, including hidden or misleading content, fake or borrowed on-chain evidence and multiple accounts.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "quote": "The Organizer may disqualify any participant or project, or withhold a prize, for breaking these Rules, harassment, plagiarism, misrepresentation, fraud, or conduct that harms the Hackathon or its community.",
+        "rule": "Rule violations, harassment, plagiarism, misrepresentation, fraud or harmful conduct may cause disqualification or prize withholding.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "quote": "If they aren't, or if a check fails, the prize is forfeited and may go to the next-highest-scoring eligible project or not be awarded.",
+        "rule": "Payee verification, payment details and tax forms must be completed within 14 days of notice; failure or failed checks forfeits the prize.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      },
+      {
+        "quote": "No prize will be paid if payment would break sanctions or other laws, if the payee or any team member is ineligible, or if verification can't be completed.",
+        "rule": "No prize is paid for unlawful payment, ineligible team members or incomplete verification.",
+        "source_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules"
+      }
+    ],
+    "unknowns": []
+  },
+  "hidden_findings": []
+}
