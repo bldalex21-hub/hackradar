@@ -103,6 +103,13 @@ def build_report(url, tz=DEFAULT_TZ, no_llm=False, max_pages=6, file_path=None):
     else:
         try:
             result = extract(text_pages, tz)
+        except llm.BudgetExceeded as exc:
+            result = _empty_result(pages, url or final_url)
+            warning = (
+                f"Budget stop: {exc}. Completed: fetch + hidden scan of "
+                f"{len(pages)} page(s). Skipped due to budget: AI extraction."
+            )
+            print(f"warning: {warning}", file=sys.stderr)
         except Exception as exc:  # report and still emit the report
             result = _empty_result(pages, url or final_url)
             warning = f"AI extraction failed: {exc}"
@@ -188,7 +195,14 @@ def main(argv=None):
         "--max-pages", type=int, default=6,
         help="max pages fetched, including the main page (default: 6)",
     )
+    parser.add_argument(
+        "--max-budget", type=float, default=None,
+        help="hard USD budget for AI calls; stops once reached "
+        "(default: HACKRADAR_MAX_BUDGET or unlimited)",
+    )
     args = parser.parse_args(argv)
+    if args.max_budget is not None:
+        llm.set_budget(args.max_budget)
     if args.file and args.url:
         parser.error("provide either a URL or --file PATH, not both")
     if not args.file and not args.url:

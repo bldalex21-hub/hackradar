@@ -8,3 +8,7 @@ plugins/
 oppllm/
 oppscan/
 realtest*/
+*.log
+*.key
+*.pem
+.env*

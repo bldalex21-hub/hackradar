@@ -51,6 +51,59 @@ def _is_rejected(served):
 
 
 DEFAULT_MAX_TOKENS = 6000
+# Cost fix: with the "auto" router a rejected (Kimi) answer is still billed,
+# so cap output tokens much lower by default. HACKRADAR_MAX_TOKENS overrides.
+AUTO_MAX_TOKENS = 1500
+
+# Hard budget stop (USD). None = unlimited. Set via set_budget(),
+# --max-budget, or HACKRADAR_MAX_BUDGET. SPENT accumulates across calls.
+BUDGET = None
+SPENT = 0.0
+
+
+class BudgetExceeded(RuntimeError):
+    """Raised when the cumulative spend reached the hard budget."""
+
+
+def set_budget(budget):
+    global BUDGET
+    BUDGET = None if budget is None else float(budget)
+
+
+def reset_spend():
+    global SPENT
+    SPENT = 0.0
+
+
+def _budget():
+    if BUDGET is not None:
+        return BUDGET
+    raw = os.environ.get("HACKRADAR_MAX_BUDGET")
+    if raw:
+        try:
+            return float(raw)
+        except ValueError:
+            return None
+    return None
+
+
+def check_budget():
+    budget = _budget()
+    if budget is not None and SPENT >= budget:
+        raise BudgetExceeded(
+            f"budget reached: spent ${SPENT:.4f} of ${budget:.4f}; stopping"
+        )
+
+
+def max_tokens_for(model):
+    raw = os.environ.get("HACKRADAR_MAX_TOKENS")
+    default = AUTO_MAX_TOKENS if str(model).lower() == "auto" else DEFAULT_MAX_TOKENS
+    if raw:
+        try:
+            return max(1, int(raw))
+        except ValueError:
+            return default
+    return default
 TIMEOUT_SECONDS = 180
 RETRIES = 2
 
@@ -188,6 +241,11 @@ def _record_usage(data, payload, served=None, rejected=False):
     if rejected:
         record["rejected"] = "served by Kimi"
     USAGE.append(record)
+    global SPENT
+    try:
+        SPENT += float(record["cost"] or 0)
+    except (TypeError, ValueError):
+        pass
 
 
 def chat_json(messages):
@@ -201,15 +259,11 @@ def chat_json(messages):
         raise RuntimeError(
             "FIREWORKS_API_KEY is not set (use --no-llm to skip AI extraction)"
         )
-    raw_max_tokens = os.environ.get(
-        "HACKRADAR_MAX_TOKENS", str(DEFAULT_MAX_TOKENS)
-    )
-    try:
-        max_tokens = max(1, int(raw_max_tokens))
-    except ValueError:
-        max_tokens = DEFAULT_MAX_TOKENS
+    check_budget()
+    model = resolve_model()
+    max_tokens = max_tokens_for(model)
     payload = {
-        "model": resolve_model(),
+        "model": model,
         "temperature": 0,
         "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},
@@ -221,6 +275,7 @@ def chat_json(messages):
     attempt = 0
     kimi_rejections = 0
     while attempt <= RETRIES:
+        check_budget()
         request = urllib.request.Request(
             API_URL,
             data=body,

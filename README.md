@@ -122,3 +122,8 @@ done by bLd's AI assistant (Goji), which drove OpenCode; OpenCode on Nexus
 wrote the code and tests. See `NEXUS_LOG.md` for every step. Runtime extraction in Rules
 Radar itself also uses Fireworks open-weight models via the Fireworks
 inference API.
+
+## Cost controls
+
+- With the Nexus "auto" router, output is capped at 1500 tokens per call by default (override with HACKRADAR_MAX_TOKENS), so a rejected answer costs pennies.
+- Hard budget stop: "python -m hackradar URL --max-budget 0.25" (or HACKRADAR_MAX_BUDGET=0.25). Spend is tracked across calls; once reached, HackRadar stops calling the model and the report says what was completed and what was skipped.
